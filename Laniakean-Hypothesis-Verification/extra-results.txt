@@ -1,0 +1,12 @@
+Exponentiated masses [1, 2, 3, 2, 5, 1, 7, 2, 3, 1, 11, 1]
+Finite residue checks 2625
+Local power traces [-2, -6, 22, -14] series [-2, -1, 12, -19]
+Trace M=10 sum=0.9798023934 tail bound=0.0405284735
+Trace M=100 sum=0.9979736439 tail bound=0.0040528473
+Trace M=1000 sum=0.9997973577 tail bound=0.0004052847
+Trace M=10000 sum=0.9999797358 tail bound=0.0000405285
+Scale interval [14.398097,14.455804]
+Scale interval [14.363575,14.399985]
+Scale interval [14.414970,14.439824]
+Memory and purity checks passed.
+All additional checks passed.

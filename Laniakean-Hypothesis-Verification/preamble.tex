@@ -1,0 +1,44 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,geometry,microtype,booktabs,enumitem,graphicx}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\geometry{left=25mm,right=25mm,top=22mm,bottom=23mm,footskip=12mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.65em,itemsep=3pt,topsep=4pt,parsep=0pt}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\pagestyle{plain}
+\newcommand{\head}[1]{\par\addvspace{7pt}\noindent{\large\bfseries #1}\par\nobreak\vspace{-2pt}}
+\newcommand{\unit}[1]{\clearpage\section{#1}}
+\newcommand{\sref}[2]{\href{#1}{\textit{#2}}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rank}{rank}
+\theoremstyle{definition}
+\newtheorem{prop}{Proposition}
+\newtheorem{thm}[prop]{Theorem}
+\newtheorem{cor}[prop]{Corollary}
+\newtheorem*{conj}{Conjecture}
+\newtheorem*{dfn}{Definition}
+\renewcommand{\qedsymbol}{$\square$}
+\newcommand{\startpaper}[2]{\begin{center}
+{\LARGE\bfseries The Laniakean Hypothesis\par}
+\vspace{3pt}{\large #1\par}
+\vspace{4pt}#2 \hspace{8pt} 30 December 2026
+\end{center}}
+\newcommand{\citeword}[1]{\textnormal{\cite{#1}}}
+\newcommand{\panel}[2]{\par\begin{center}\includegraphics[width=#1\linewidth]{#2}\end{center}\par}

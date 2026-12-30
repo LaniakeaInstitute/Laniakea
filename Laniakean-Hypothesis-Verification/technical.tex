@@ -1,0 +1,1607 @@
+\documentclass[12pt,a4paper]{article}
+\input{preamble}
+\hypersetup{pdftitle={The Laniakean Hypothesis. Prime periods, physical models and the scope of the proof},pdfsubject={Technical Paper}}
+\linespread{1.11}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\newtheorem{lem}[prop]{Lemma}
+\newtheorem{criterion}[prop]{Criterion}
+\newcommand{\detail}[1]{\clearpage\subsection{#1}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\Vcal}{\mathcal V}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\prfrow}[3]{\noindent\hyperref[#1]{#2\hspace{.65em}#3}\nobreak\dotfill\pageref{#1}\par}
+\newcommand{\zero}{\mathbf 0}
+
+\begin{document}
+\startpaper{Prime periods, physical models and the scope of the proof}{Technical Paper}
+\head{Abstract}
+The Laniakean hypothesis proposes that arithmetic, physical dynamics and conscious experience have a common origin. We examine its mathematical claim that the primes are recoverable from the least positive return times of an underlying flow. We prove an arithmetic realisation. Starting from the nontrivial non-Archimedean absolute values on $\QQ$, normalised by additive index, we construct a continuous scaling action. Its primitive orbits have lengths $\log p$, each with multiplicity one. We derive the contributions of repeated returns from an integrated translation operator, identify its distributional trace on positive times, and recover the Euler product for the Riemann zeta function.
+
+The converse holds for an unweighted orbit product with locally finite lengths and an exponential summability bound. Equality with $\zeta$ even along a real sequence tending to infinity fixes every primitive length and multiplicity. We give the inverse formula, its convergence requirements and counterexamples to stronger interpretations. A separate proof derives an explicit formula for smooth test functions from the classical factorisation of the zeta function. None of the orbit reconstruction requires a hypothesis on the location of its nontrivial zeros.
+
+Arithmetic enters the construction through $\QQ$ and its local norms. The result proves existence in an arithmetic category. It leaves open whether independently justified physical laws force the same spectrum. A self-adjoint Hamiltonian illustrates the difference. Its thermal trace equals $\zeta$ in the region of convergence, while its primitive quantum return times fail the required condition. We also derive limits on observation, signal propagation and memory, and state what evidence could distinguish stronger physical and experiential claims.
+
+\head{Scope of the proof}
+Sections 4--10 contain the main argument. Section 9 constructs the flow and proves the trace identity. Section 6 proves uniqueness of the period data. Several different geometries can realise the same period data. Sections 13--21 test physical interpretations under explicit assumptions. The claim that all consciousness shares one source remains a metaphysical premise.
+
+This paper presents derivations for independent review. It makes no claim to priority for the component mathematical results. Classical theorems used as inputs are distinguished from statements proved here.
+
+\clearpage
+\pdfbookmark[1]{Contents}{contents0}
+\section*{Contents}
+\begingroup\small\setlength{\parskip}{1.45pt}\setlength{\parindent}{0pt}
+{\bfseries \prfrow{nav1}{1}{The proposed common structure}}
+{\hspace*{1.3em}\prfrow{nav1.1}{1.1}{The logical claims and their dependencies}}
+{\bfseries \prfrow{nav2}{2}{Observation, equivalence and higher dimensions}}
+{\hspace*{1.3em}\prfrow{nav2.1}{2.1}{When an observation inherits the dynamics}}
+{\bfseries \prfrow{nav3}{3}{Prime factorisation and the logarithmic scale}}
+{\hspace*{1.3em}\prfrow{nav3.1}{3.1}{The arithmetic facts used in the proofs}}
+{\bfseries \prfrow{nav4}{4}{A testable version of the prime conjecture}}
+{\hspace*{1.3em}\prfrow{nav4.1}{4.1}{Existence of a least period and the choice of units}}
+{\bfseries \prfrow{nav5}{5}{The Euler product and repetitions}}
+{\hspace*{1.3em}\prfrow{nav5.1}{5.1}{Analytic justification of the product}}
+{\hspace*{1.3em}\prfrow{nav5.2}{5.2}{Three different measures on the length axis}}
+{\bfseries \prfrow{nav6}{6}{Recovering all primitive periods}}
+{\hspace*{1.3em}\prfrow{nav6.1}{6.1}{The full inverse theorem}}
+{\hspace*{1.3em}\prfrow{nav6.2}{6.2}{Recovering the primitive series without locating its atoms}}
+{\hspace*{1.3em}\prfrow{nav6.3}{6.3}{Direct reconstruction and its numerical limits}}
+{\bfseries \prfrow{nav7}{7}{Necessary conditions and excluded systems}}
+{\hspace*{1.3em}\prfrow{nav7.1}{7.1}{A symmetry obstruction to unit multiplicity}}
+{\bfseries \prfrow{nav8}{8}{An exact model over a finite field}}
+{\hspace*{1.3em}\prfrow{nav8.1}{8.1}{A second proof by unique factorisation of polynomials}}
+{\bfseries \prfrow{nav9}{9}{What arithmetic dynamics already supplies}}
+{\hspace*{1.3em}\prfrow{nav9.1}{9.1}{An explicit arithmetic realisation}}
+{\hspace*{1.3em}\prfrow{nav9.2}{9.2}{Classification of the absolute values}}
+{\hspace*{1.3em}\prfrow{nav9.3}{9.3}{The index calculation and the origin of the logarithm}}
+{\hspace*{1.3em}\prfrow{nav9.4}{9.4}{Continuity, stabilisers and multiplicities}}
+{\hspace*{1.3em}\prfrow{nav9.5}{9.5}{A trace calculation for the constructed dynamics}}
+{\hspace*{1.3em}\prfrow{nav9.6}{9.6}{A distribution on positive return times}}
+{\hspace*{1.3em}\prfrow{nav9.7}{9.7}{What the normalisation contributes}}
+{\hspace*{1.3em}\prfrow{nav9.8}{9.8}{A compact connected extension with identical periods}}
+{\hspace*{1.3em}\prfrow{nav9.9}{9.9}{A measured response that would require additional physics}}
+{\hspace*{1.3em}\prfrow{nav9.10}{9.10}{Does the construction require higher dimensions?}}
+\endgroup
+\clearpage
+\pdfbookmark[1]{Contents continued}{contents1}
+\section*{Contents continued}
+\begingroup\small\setlength{\parskip}{1.45pt}\setlength{\parindent}{0pt}
+{\bfseries \prfrow{nav10}{10}{Prime powers and the zeros of the zeta function}}
+{\hspace*{1.3em}\prfrow{nav10.1}{10.1}{A smooth explicit formula for the return trace}}
+{\hspace*{1.3em}\prfrow{nav10.2}{10.2}{Justification of the inversion and all exchanges}}
+{\hspace*{1.3em}\prfrow{nav10.3}{10.3}{Recovering a prime window and interpreting the zeros}}
+{\bfseries \prfrow{nav11}{11}{Modularity and the Langlands connection}}
+{\hspace*{1.3em}\prfrow{nav11.1}{11.1}{The coefficient comparison in full}}
+{\bfseries \prfrow{nav12}{12}{Weighted returns and formal verification}}
+{\hspace*{1.3em}\prfrow{nav12.1}{12.1}{What data must be carried by each return?}}
+{\bfseries \prfrow{nav13}{13}{Continuous space and discrete spectra}}
+{\hspace*{1.3em}\prfrow{nav13.1}{13.1}{The operator domain and the role of the boundary}}
+{\bfseries \prfrow{nav14}{14}{A quantum model with an exact zeta trace}}
+{\hspace*{1.3em}\prfrow{nav14.1}{14.1}{The exact link between the two arithmetic models}}
+{\hspace*{1.3em}\prfrow{nav14.2}{14.2}{Thermal probabilities and stability of the trace}}
+{\bfseries \prfrow{nav15}{15}{Why the quantum example fails the period test}}
+{\hspace*{1.3em}\prfrow{nav15.1}{15.1}{A complete test for projective recurrence}}
+{\hspace*{1.3em}\prfrow{nav15.2}{15.2}{Approximate recurrence is a weaker observation}}
+{\bfseries \prfrow{nav16}{16}{Environmental records and quantum interference}}
+{\hspace*{1.3em}\prfrow{nav16.1}{16.1}{Decoherence, measurement and the information retained}}
+{\bfseries \prfrow{nav17}{17}{Propagation in an expanding spacetime}}
+{\hspace*{1.3em}\prfrow{nav17.1}{17.1}{Derivation of the expansion equations}}
+{\bfseries \prfrow{nav18}{18}{Expansion and the set of reachable events}}
+{\hspace*{1.3em}\prfrow{nav18.1}{18.1}{Reachability, horizons and an inference limit}}
+{\bfseries \prfrow{nav19}{19}{Physical time, memory and reconstruction}}
+{\hspace*{1.3em}\prfrow{nav19.1}{19.1}{A finite model of time defined by correlations}}
+{\bfseries \prfrow{nav20}{20}{Memory, moral choice and consciousness}}
+{\hspace*{1.3em}\prfrow{nav20.1}{20.1}{Which memory is sufficient for a decision?}}
+{\hspace*{1.3em}\prfrow{nav20.2}{20.2}{What observations could establish about consciousness}}
+{\bfseries \prfrow{nav21}{21}{Tests and outstanding questions}}
+{\hspace*{1.3em}\prfrow{nav21.1}{21.1}{A simultaneous test for all observed modes}}
+{\hspace*{1.3em}\prfrow{nav21.2}{21.2}{Finite resolution and non-uniqueness of tails}}
+{\hspace*{1.3em}\prfrow{nav21.3}{21.3}{Conclusions and outstanding proof obligations}}
+{\bfseries \prfrow{navA}{A}{Reproducible calculations}}
+{\hspace*{1.3em}\prfrow{navA.1}{A.1}{Independent checks of the return measure}}
+{\hspace*{1.3em}\prfrow{navA.2}{A.2}{A verification sequence for the main argument}}
+{\bfseries\prfrow{bibanchor}{}{References}}\endgroup
+\unit{The proposed common structure}\label{nav1}
+\label{sec:premises}
+The Laniakean hypothesis proposes that arithmetic, physical processes and conscious experience arise from a common continuous structure. Its central mathematical conjecture concerns the times at which a dynamical system first returns to a previous state. After a single choice of time unit, these periods would be $\log 2,\log 3,\log 5,\log 7,\ldots$, one for each prime and no others. An explanation of this pattern must derive the periods from the dynamics without using the primes to specify them.
+
+\head{Ontology and mathematical content}
+The hypothesis treats consciousness as a fundamental aspect of reality and individual observers as parts of the systems they study. Two restrictions follow from an observer's physical circumstances. The records available to the observer determine which states can be distinguished. The laws of propagation and the geometry of spacetime limit which events the observer can influence. Both restrictions can change over time.
+
+A mathematical account of continuity must specify which space carries a topology and which maps are continuous. A trajectory can evolve continuously even when a measurement has only a discrete set of possible outcomes.
+
+A candidate formalisation starts with data $S=(X,\mathcal L,B)$. Here $X$ is a state space, $\mathcal L$ consists of evolution laws or consistency relations, and $B$ states admissibility conditions. Given an ordered index set $I$, write
+\begin{equation}
+ \Omega_S=\{h:I\to X\mid h\text{ satisfies }\mathcal L\text{ and }B\}.
+ \label{eq:hist}
+\end{equation}
+In Laniakean terminology, the \emph{action space} means this set of histories. We reserve $U$ for a local set of actions open to an agent. The proposed \emph{seed phrase} is a short specification of $S$. If one regards time as emergent, $I$ can be an internal ordering recovered from relations in a history. Equation \eqref{eq:hist} by itself assumes an ordering and supplies no derivation of it.
+
+\head{What an explanation would need to contain}
+An arithmetic model must explain why its primitive recurrences select the primes. A physical model must derive a quantity measurable in a specified system. A theory of experience must give a rule connecting physical or deeper states to individual awareness. These tasks are logically separable. Writing their three descriptions as coordinates of a product space would always give a common mathematical object, even if the descriptions had no influence on one another.
+
+For that reason, the substantive unification proposed here requires a shared constraint. Once fixed on one side, some of the structure must restrict what can happen on another. Sections 13--15 give a precise example of how close one can come to satisfying this requirement while failing the recurrence test.
+
+
+\detail{The logical claims and their dependencies}\label{nav1.1}
+Call a flow with a specified rule for counting primitive orbits an \emph{arithmetic realisation} if its normalised primitive length multiset is exactly $\{\log p\}$. This is a precise existence problem. It permits arithmetic objects in the definition of the state space. We prove existence by constructing one such flow in Section 9.
+
+An \emph{independent dynamical explanation} requires more. A class of systems must be justified before the target is specified. For instance, the geodesic flow of a particular metric could be singled out by a separate geometric variational principle. One would then have to derive the arithmetic spectrum for that very metric. To make the distinction explicit, let $D$ denote a model with its units and counting rule, $A(D)$ the exact arithmetic property, and $J$ a given class of independently admissible models. The implication
+\[
+ \bigl(\exists D\ A(D)\bigr)\quad\Longrightarrow\quad
+ \bigl(\exists D\in J\ A(D)\bigr)
+\]
+is invalid in general. Taking $J$ to consist of systems with finitely many elementary durations gives a counterexample by Section 7.
+
+A physical claim needs more data still. Let $\mathcal E$ specify preparations and measurements, and let $P_D(y\mid e)$ be the predicted distribution of the outcome of $e\in\mathcal E$. Agreement with a mathematical target constrains $P_D$ only through a rule relating the relevant invariant to a measurement. We show in Sections 14--15 that two ways of obtaining the same function yield incompatible interpretations of what recurs.
+
+\head{The order of dependence}
+The construction of the lengths uses only elementary algebra and topology. The trace computation uses Fourier series on each component and finite summation on compact time intervals. Absolute convergence then permits passage to Laplace transforms. Zeta zeros enter in a separate analytic description of the result. The proof would still produce exactly the same orbits if the statements about zeros were omitted.
+
+The ontological proposal is stronger than all of these results. To derive it would require premises joining the mathematical system to physical observations and joining physical conditions to individual experience. Neither implication is an axiom in the arithmetic proof.
+
+\unit{Observation, equivalence and higher dimensions}\label{nav2}
+Let $X$ denote the set of states under consideration, and let $R:X\to Y$ be a deterministic record. For example, $R$ could return the values of two instruments at a chosen event. The relation
+\begin{equation}
+ x\sim_R x' \quad\Longleftrightarrow\quad R(x)=R(x')
+\end{equation}
+is an equivalence relation. Write $q_R:X\to X/{\sim_R}$ for the quotient map. The induced map $[x]\mapsto R(x)$ is well-defined and bijective onto $R(X)$. This is a set-theoretic statement. A homeomorphism requires extra topological hypotheses.
+
+\begin{prop}[Reconstruction from a record]\label{prop:record}
+A quantity $f:X\to Z$ can be recovered exactly from $R$ by a function $g:R(X)\to Z$ if and only if $f$ is constant on every fibre of $R$. If it exists, $g$ is unique on $R(X)$.
+\end{prop}
+\begin{proof}
+If $f=g\circ R$, equal records give equal values of $f$. Conversely define $g(y)=f(x)$ using any $x$ with $R(x)=y$. Constancy gives independence of the choice, and surjectivity onto $R(X)$ gives uniqueness.
+\end{proof}
+
+For $R(x_1,x_2)=x_1+x_2$ on $\RR^2$, the sum is recoverable and the product generally is not. The pairs $(1,3)$ and $(2,2)$ have equal sums and different products. A second record $x_1-x_2$ makes both coordinates recoverable. In dynamical systems a second observation at a later time can play this role. If $\dot x=v$ and $\dot v=0$, exact position measurements separated by $\Delta t>0$ determine $v$ by differencing.
+
+\head{Three meanings of projection}
+A coordinate projection discards coordinates. A linear projection on a vector space is an endomorphism satisfying $P^2=P$. The wider meaning used by the hypothesis is the extraction of records or invariants. An orbit length is such an invariant. No claim that an orbit length is a linear projection is required.
+
+If $R$ is smooth and has constant rank $r$ near a point of a $d$-manifold, the local fibres have dimension $d-r$ by the constant rank theorem. This provides a precise local meaning of hidden degrees of freedom. It does not imply that any extra degree of freedom is a spatial direction. For an arbitrary set map even the dimensions of the spaces may be undefined.
+
+With noisy observations the natural equivalence is equality of conditional laws $P(\cdot\mid x)$. A single identical reading can occur under distinct laws. Thus the ideal reconstruction result should be applied only after specifying the available records.
+
+
+\detail{When an observation inherits the dynamics}\label{nav2.1}
+Let $R:X\to Y$ be a record and $\phi$ a flow on $X$. It is tempting to describe the observed process by a deterministic flow on $R(X)$. The record may have discarded precisely the information needed to do so.
+
+\begin{prop}[Criterion for a factor flow]\label{pro:factor}
+There is a unique flow $\psi$ on the set $R(X)$ with $R\phi_t=\psi_tR$ for all $t$ if and only if
+\[
+ R(x)=R(y)\quad\Longrightarrow\quad R(\phi_t x)=R(\phi_t y)
+ \quad\hbox{for all }t\in\RR .
+\]
+For topological spaces, if $R$ is continuous, open and onto its image and $\phi$ is continuous, the induced flow is continuous.
+\end{prop}
+\begin{proof}
+The condition is necessary by applying $\psi_t$ to equal records. For sufficiency define $\psi_t(Rx)=R(\phi_t x)$. The condition makes the value independent of the representative. The identity and composition laws follow from those of $\phi$, and surjectivity gives uniqueness. The map $\mathrm{id}_{\RR}\times R$ is a continuous open surjection because images of basic open rectangles are open. Thus it is a quotient map. Continuity of $(t,x)\mapsto R(\phi_t x)$ descends along it.
+\end{proof}
+
+\head{Loss of a fundamental period}
+Suppose a point of least period $T$ has a nonstationary image of least period $S$. Then $T\in S\ZZ$ because $\psi_T(Rx)=R(\phi_Tx)=Rx$. Hence $S=T/m$ for some positive integer $m$. A record may identify phases and make the measured primitive period shorter. In a harmonic oscillator, retaining squared displacement makes the observed time series repeat twice during one mechanical period. Squared displacement alone generally fails the factor criterion. The period claim for that signal concerns its full time series.
+
+For a prime-period model, confusing a repeat or a subperiod with a primitive return changes the Euler factor. A measurement of a single returning value is consequently insufficient. A protocol must identify the state or justify why its record preserves the least period of the orbit under study.
+
+\unit{Prime factorisation and the logarithmic scale}\label{nav3}
+Let $\PP$ be the set of ordinary positive primes. The free commutative monoid of finitely supported exponent vectors is $V=\bigoplus_{p\in\PP}\NN_0$. Unique factorisation gives an isomorphism of monoids
+\begin{equation}
+ (V,+)\longrightarrow(\NN_{\ge 1},\times),\qquad
+ a\longmapsto \prod_p p^{a_p}.
+\end{equation}
+Composing with $\log$ gives $L(a)=\sum_p a_p\log p$. For example, the vector with $a_2=2$, $a_3=1$ and all other entries zero maps to $\log 12$. Throughout, $\log$ is natural and its argument is dimensionless.
+
+\begin{prop}[Independence of the prime logarithms]\label{prop:indep}
+The set $\{\log p:p\in\PP\}$ is linearly independent over $\QQ$. In particular $L$ is injective on $V$.
+\end{prop}
+\begin{proof}
+Clear denominators in any finite rational relation to obtain $\sum_p b_p\log p=0$ with integer coefficients. Exponentiate and transfer negative powers to the other side. Unique factorisation of the two positive integers forces every $b_p=0$.
+\end{proof}
+
+The same formula extended to finitely supported real coordinates has a kernel. For instance, the two coordinates $(\log 3,-\log 2)$ give zero on the $2,3$ axes. On the integer domain the exact real value loses no information. With measurement error, the separation of consecutive images is $\log(1+1/n)\to 0$, so fixed absolute precision eventually fails to distinguish neighbours.
+
+\head{Why a logarithm arises}
+Suppose a nonzero measure of size $w:\NN_{\ge1}\to\RR$ is nondecreasing and satisfies $w(mn)=w(m)+w(n)$. Then $w(n)=C\log n$ for a constant $C>0$. Indeed $w(1)=0$. Set $b=\lfloor k\log n/\log 2\rfloor$. Since $2^b\le n^k<2^{b+1}$,
+\[
+ \frac{b}{k}w(2)\le w(n)\le\frac{b+1}{k}w(2).
+\]
+Letting $k\to\infty$ proves the assertion with $C=w(2)/\log 2$. Nonzero $w$ implies $w(2)>0$.
+
+This argument explains why logarithms convert multiplicative composition into additive lengths under a monotonicity assumption. It begins with integer multiplication. It offers no independent dynamical reason for the occurrence of the primes. For that we need a definition of primitive recurrence.
+
+
+\detail{The arithmetic facts used in the proofs}\label{nav3.1}
+We take the division algorithm for integers as given. The following deductions specify exactly where primality enters the argument.
+
+\begin{lem}[B\'ezout and Euclid]\label{lem:bez}
+For integers $a,b$ not both zero, the positive generator $d$ of $a\ZZ+b\ZZ$ is their greatest common divisor. If a prime $p$ divides $ab$, it divides $a$ or $b$.
+\end{lem}
+\begin{proof}
+Take the smallest positive linear combination $d=ua+vb$. Dividing any linear combination by $d$ leaves a remainder in the same group smaller than $d$, hence zero. Thus $d$ divides $a,b$ and every common divisor divides $d$. If $p$ does not divide $a$, then $ua+vp=1$ for some $u,v$. Multiplying by $b$ proves $p\mid b$ whenever $p\mid ab$.
+\end{proof}
+
+Every integer greater than one is either prime or the product of smaller integers greater than one. Strong induction gives existence of a prime decomposition. In two decompositions of the same integer, the first prime on one side divides some prime on the other by repeated application of the lemma. They are equal. Cancel and continue, proving uniqueness, with the empty product representing one. A finite list of all primes is impossible, since one plus their product has a prime divisor outside the list.
+
+\head{The inversion identity}
+Define $\mu(1)=1$, $\mu(n)=0$ if $n$ contains a squared prime, and $\mu(n)=(-1)^r$ if $n$ is the product of $r$ distinct primes. For $n>1$ the square-free divisors correspond to subsets of its $r$ distinct prime divisors. Thus
+\[
+ \sum_{d\mid n}\mu(d)=(1-1)^r=0,
+ \qquad \sum_{d\mid 1}\mu(d)=1.
+\]
+If $B(n)=\sum_{d\mid n}A(d)$, expansion of $\sum_{k\mid n}\mu(k)B(n/k)$ gives coefficient $\sum_{k\mid n/d}\mu(k)$ at $A(d)$, leaving only $A(n)$. All sums here are finite. The real-length inversion in Section 6 needs a separate finiteness argument, since its indices are continuous \cite{moebius}.
+
+\unit{A testable version of the prime conjecture}\label{nav4}
+\label{sec:test}
+A continuous flow on a topological space $M$ is a continuous map $\phi:\RR\times M\to M$ satisfying $\phi_0=\mathrm{id}$ and $\phi_{t+u}=\phi_t\circ\phi_u$. A nonstationary point is periodic if it returns to itself after a positive time. We consider orbits whose stabiliser is $T_\gamma\ZZ$ with $T_\gamma>0$. The least positive period $T_\gamma$ then belongs to the orbit, independently of the starting point.
+
+Fix one time scale $\tau>0$ and put $\ell_\gamma=T_\gamma/\tau$. Count an orbit once up to time translation. Multiple traversals are repetitions of that orbit. If the model has continuous families, specify in advance a geometrically defined equivalence relation and count one unit per family. In the latter case the following test concerns the family counts only. Assume the multiset $\mathcal L_{\rm prim}$ has finitely many entries below every finite bound.
+\begin{conj}[Primitive periods]
+There is a system specified independently of the target prime data, with an intrinsic choice of counted objects and one common time scale, for which
+\begin{equation}
+ \mathcal L_{\rm prim}=\{\log p:p\in\PP\}\qquad\text{as multisets}.
+ \label{eq:target}
+\end{equation}
+\end{conj}
+In this formulation the map returning the arithmetic label of a primitive orbit is $\gamma\mapsto\exp(\ell_\gamma)$. A candidate must prove that all the outputs are prime, every prime appears and the multiplicities agree. Extra nonperiodic states are allowed. No restriction on spatial dimension has been made yet.
+
+\head{What counts as independent?}
+An admissible proposal should list its space, dynamics, initial or boundary conditions, normalisation and counting rule before comparison with prime data. It must identify the origin of any arithmetic ingredients. Supplying the periods as a table, calling a procedure that selects primes to set the periods, or fitting a separate scale for each orbit would put the target into the model. A short formula for that operation would have the same defect.
+
+This independence criterion is methodological. Without a language of admissible systems, the existence claim has no sharp universal negation. Sections 6--7 instead provide exact conclusions for specified classes. They also separate an exact match of periods from a claim about their occurrence in nature.
+
+\textbf{A finite prediction.} 
+Set $T_2=10$ seconds. Dots show the returns for four prime labels. The second dot for 2 is a repetition, so a new family at 20 seconds would give an excess count.
+\panel{.80}{figures/returns.pdf}
+
+
+\detail{Existence of a least period and the choice of units}\label{nav4.1}
+Assume $M$ is Hausdorff and the flow is continuous. For $x\in M$ set $G_x=\{t:\phi_t x=x\}$. This is a subgroup of $\RR$ by the group law, and is closed as the inverse image of the closed set $\{x\}$ under $t\mapsto\phi_t x$.
+
+\begin{lem}[Closed subgroups of real time]\label{lem:period}
+Every closed additive subgroup $G$ of $\RR$ is $\{0\}$, $\RR$ or $T\ZZ$ for a unique $T>0$.
+\end{lem}
+\begin{proof}
+A nonzero subgroup contains positive elements. Let $T$ be their infimum. If $T=0$, choose arbitrarily small $g>0$ in $G$. For any real $x$, the multiple $\lfloor x/g\rfloor g$ differs from $x$ by less than $g$. Closedness then gives $G=\RR$. If $T>0$, a sequence of positive elements tends to $T$, so $T\in G$. For $x\in G$ the remainder $x-\lfloor x/T\rfloor T$ lies in $G\cap[0,T)$, hence vanishes. The least positive element is unique.
+\end{proof}
+The three cases describe an aperiodic point, a stationary point and an ordinary periodic point. All points on a given orbit have the same stabiliser since the flow maps commute.
+
+\head{Why a single scale is essential}
+Replacing $\phi_t$ by $\phi_{\lambda t}$ for $\lambda>0$ divides every period by $\lambda$. Ratios stay fixed. More generally, let a smooth orbit with original time $t$ have new time increment $\dd u=w(\phi_t x)\,\dd t$ for positive continuous $w$. Its new period is $\int_0^T w(\phi_t x)\,\dd t$. On a disjoint union one may take a different constant on every component and assign any positive list of periods. Thus an unconstrained change of time can manufacture any target.
+
+A stronger invariance holds for $w(\phi_t x)=1+\frac{\dd}{\dd t}F(\phi_t x)>0$ with $F$ differentiable along the orbit. The correction integrates to zero over each closed orbit. Even an exact match of periods cannot distinguish all choices of local time parametrisation.
+
+\unit{The Euler product and repetitions}\label{nav5}
+\label{sec:euler}
+For $s=\sigma+\ii t$ with $\sigma>1$, absolute convergence and unique factorisation give \cite{dlmf}
+\begin{equation}
+ \zeta(s)=\sum_{n\ge1}n^{-s}=\prod_p(1-p^{-s})^{-1}.
+\end{equation}
+For a finite set of primes the product expands into the sum over integers supported on that set. The omitted terms have absolute sum tending to zero since $\sum n^{-\sigma}$ converges. Take the logarithm determined by the series for $-\log(1-z)$ at zero. This branch is real for real $s>1$ and tends to zero as $\sigma\to\infty$. Then
+\begin{equation}
+ \log\zeta(s)=\sum_{p}\sum_{k\ge1}\frac{\e^{-sk\log p}}{k}.
+ \label{eq:Euler}
+\end{equation}
+On $\sigma\ge1+\epsilon$ the absolute double sum is bounded by $(1-2^{-1-\epsilon})^{-1}\sum_{n\ge2}n^{-1-\epsilon}$. Inserting a factor $\log p$ in the geometric sum is also summable there. Differentiating therefore gives
+\begin{equation}
+ -\frac{\zeta'}{\zeta}(s)
+ =\sum_p\sum_{k\ge1}(\log p)\e^{-sk\log p}
+ =\sum_{n\ge1}\frac{\Lambda(n)}{n^s},
+ \label{eq:mangoldt}
+\end{equation}
+where $\Lambda(p^k)=\log p$ for $k\ge1$, and $\Lambda(n)=0$ otherwise.
+
+\head{The corresponding dynamical function}
+For a multiset $\mathcal L$ as in Section 4, assume $\sum_{\ell\in\mathcal L}\e^{-b\ell}<\infty$ for some $b>0$. A standard dynamical zeta convention \cite{ruelle} is
+\begin{equation}
+ Z_{\mathcal L}(s)=\prod_{\ell\in\mathcal L}(1-\e^{-s\ell})^{-1},
+ \qquad
+ \log Z_{\mathcal L}(s)=\sum_{\ell\in\mathcal L}\sum_{k\ge1}\frac{\e^{-sk\ell}}{k}.
+ \label{eq:dyn}
+\end{equation}
+Absolute convergence follows in $\sigma>b$ using the positive lower bound on lengths. Here $1/k$ follows automatically from the chosen product. It is a further task to prove that an independently supplied physical trace uses this product or produces these weights. A list of return times alone does not set amplitudes.
+
+For example, $\log 4=2\log 2$ contributes weight $1/2$ to \eqref{eq:Euler} and weight $\log 2$ to \eqref{eq:mangoldt}. The term $6^{-s}$ occurs in $\zeta$, since $6=2\cdot3$. It is absent from both logarithmic sums. This distinction enables a small exact test of a proposed model.
+
+At $s=2$ the first three terms from $p=2$ in \eqref{eq:Euler} are $1/4$, $1/32$ and $1/192$. Giving every repetition weight one would instead yield $1/4$, $1/16$ and $1/64$. The two series differ at the first repetition even though their supports coincide.
+
+
+\detail{Analytic justification of the product}\label{nav5.1}
+Write $\Lcal$ for a nonempty multiset of lengths, with copies indexed by $j$, minimum $a>0$ and $\sum_j\e^{-b\ell_j}<\infty$. The minimum exists because any chosen element bounds a finite nonempty initial segment. An empty multiset has product one and is treated separately. For $\sigma\ge b+\delta$ with $\delta>0$,
+\[
+ \sum_j\sum_{k\ge1}\frac{|\e^{-sk\ell_j}|}{k}
+ \le\frac{\sum_j\e^{-b\ell_j}}{1-\e^{-(b+\delta)a}} .
+\]
+This proves normal convergence and justifies reordering the logarithmic series. For the $m$th derivative, $m\ge1$, each term acquires a factor $(k\ell_j)^m$. Since $x^m\e^{-\delta x/2}$ is bounded for $x\ge0$, the same comparison at $b+\delta/2$ applies. Uniform convergence on compact subsets permits termwise differentiation.
+
+For finite subproducts exponentiating the series for $-\log(1-z)$ gives exactly the product. Passing to the limit yields
+\[
+ Z_{\Lcal}(s)=\exp B_{\Lcal}(s),\qquad
+ B_{\Lcal}(s)=\sum_{j,k\ge1}\frac{\e^{-sk\ell_j}}k .
+\]
+The exponential never vanishes here. The chosen logarithm tends to zero as real $s\to\infty$ by dominated convergence. Any other analytic logarithm on the connected half-plane differs by a constant in $2\pi\ii\ZZ$, so this boundary condition fixes the branch.
+
+\head{The role of the counting function}
+For real $\sigma>0$, Tonelli's theorem applied to $\e^{-\sigma\ell}=\int_\ell^\infty \sigma\e^{-\sigma u}\dd u$ gives
+\[
+ \sum_j \e^{-\sigma\ell_j}=\sigma\int_0^\infty \e^{-\sigma u}N(u)\,\dd u.
+\]
+For infinitely many lengths this has abscissa $h=\limsup_{u\to\infty}u^{-1}\log N(u)$. For $\sigma>h$ compare $N(u)$ eventually with $\e^{(h+\delta)u}$ for $0<\delta<\sigma-h$. For $0<\sigma<h$ the partial sums dominate $\e^{-\sigma u}N(u)$, unbounded along a subsequence. The argument gives no general verdict at equality.
+
+\detail{Three different measures on the length axis}\label{nav5.2}
+Denote by $\delta_x$ the unit point mass at $x$. All measures below are defined on positive real lengths. Each bounded interval contains only finitely many of the relevant atoms since a repeat $k\ell_j\le R$ requires both $\ell_j\le R$ and $k\le R/a$.
+\begin{align}
+ M&=\sum_j\delta_{\ell_j}, &
+ B&=\sum_j\sum_{k\ge1}\frac1k\delta_{k\ell_j},&
+ Q&=\sum_j\sum_{k\ge1}\ell_j\delta_{k\ell_j}.\label{eq:measures}
+\end{align}
+$M$ counts primitive objects, $B$ records the logarithm of the product, and $Q$ gives the negative logarithmic derivative. In measure notation $Q(\dd u)=uB(\dd u)$. The identity follows at each atom from $(k\ell_j)/k=\ell_j$, including any coincidences of repeats.
+
+A fourth measure includes arbitrary combinations of primitive objects. Let $\mathcal N$ consist of all finitely supported vectors of nonnegative integers on the set of copies, and set
+\[
+ C=\sum_{\nu\in\mathcal N}\delta_{\sum_j\nu_j\ell_j}.
+\]
+This measure includes the empty configuration at zero. It is locally finite because at bounded total length only finitely many coordinates can occur and each is bounded. For real $s>b$, expansion over the first $J$ coordinates and monotone convergence give
+\[
+ \int_{[0,\infty)}\e^{-su}C(\dd u)
+ =\lim_{J\to\infty}\prod_{j\le J}(1-\e^{-s\ell_j})^{-1}
+ = Z_{\Lcal}(s).
+\]
+Absolute convergence extends the result to $\Re s>b$. For the target, unique factorisation gives $C=\sum_{n\ge1}\delta_{\log n}$. In particular the total mass at $\log 6$ is one in $C$ and zero in $M,B,Q$.
+
+\head{A useful diagnostic}
+Suppose the model instead has two independently counted objects of length $\log 2$. Then at $\log 4$ the two repeats together give mass one in $B$. The three occupation patterns $(2,0),(1,1),(0,2)$ contribute three to $C$ before any additional primitive object is counted. Coincident lengths cannot be ignored when passing from physical families to the product.
+
+\unit{Recovering all primitive periods}\label{nav6}
+\label{sec:rigid}
+\begin{thm}[Uniqueness for the orbit product]\label{thm:unique}
+Let $\mathcal A,\mathcal B$ be positive multisets with finitely many entries below each finite bound, each satisfying the summability assumption of Section 5. Their products agree for all sufficiently large real $s$ if and only if $\mathcal A=\mathcal B$ with multiplicities.
+\end{thm}
+\begin{proof}
+Equality of multisets gives equality term by term. In the other direction take real logarithms and write the difference as $\sum_{u}c_u\e^{-su}$, grouping repeated lengths $u=k\ell$. The union of the two sets of repeated lengths is finite below every bound, since both positive multisets have a common positive lower bound if nonempty.
+
+Suppose the multiplicities differ, and take the first length $a$ at which they do. All coefficients for $u<a$ vanish. For $u=a$, repetitions with $k\ge2$ come from shorter lengths and cancel. Consequently $c_a$ is the nonzero difference in primitive multiplicities. Multiply the series identity by $\e^{sa}$ to obtain
+\[
+ 0=c_a+\sum_{u>a}c_u\e^{-s(u-a)}.
+\]
+At a fixed sufficiently large $s_0$ the sum of absolute values converges. For $s\ge s_0$ it dominates the tail, whose individual terms tend to zero. Dominated convergence yields $c_a=0$, a contradiction.
+\end{proof}
+
+\begin{cor}\label{cor:unique}
+For the counting convention of Section 4, $Z_{\mathcal L}(s)=\zeta(s)$ for all sufficiently large real $s$ is equivalent to \eqref{eq:target}.
+\end{cor}
+Apply Theorem \ref{thm:unique} to the prime logarithms using \eqref{eq:Euler}. Neither analytic continuation nor information on zeros is needed.
+
+\head{The inverse calculation}
+Let $b(u)$ be the mass at $u$ in the logarithm and $m(u)$ the primitive multiplicity. With missing masses interpreted as zero,
+\begin{equation}
+ b(u)=\sum_{k\ge1}\frac{m(u/k)}{k},
+ \qquad m(u)=\sum_{k\ge1}\frac{\mu(k)}{k}b(u/k).
+ \label{eq:invert}
+\end{equation}
+Both sums terminate by the lower bound. Substitution gives coefficient $r^{-1}\sum_{k\mid r}\mu(k)$ for $m(u/r)$, which is $1$ for $r=1$ and $0$ otherwise by the defining divisor identity for the M\"obius function. In particular, $m(\log 4)=1/2-1/2=0$. Exact inversion need not be stable when masses overlap within experimental resolution.
+
+
+\detail{The full inverse theorem}\label{nav6.1}
+Fix the time normalisation and the multiplicity convention. Use the measures in \eqref{eq:measures} and denote the corresponding prime measures by a subscript $\PP$. In particular $Q_{\PP}=\sum_{n\ge2}\Lambda(n)\delta_{\log n}$.
+
+\begin{thm}[Equivalent tests for an exact spectrum]\label{th:full}
+For a positive, locally finite multiset with the summability of Section 5, the following conditions are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item $M=M_{\PP}$.
+\item $B=B_{\PP}$.
+\item $Q=Q_{\PP}$.
+\item $C=\sum_{n\ge1}\delta_{\log n}$.
+\item $Z_{\Lcal}(s)=\zeta(s)$ on some common right half-plane.
+\item $Z_{\Lcal}(s_j)=\zeta(s_j)$ for a sequence of real $s_j\to+\infty$ in the convergence region.
+\item $-Z'_{\Lcal}(s_j)/Z_{\Lcal}(s_j)=-\zeta'(s_j)/\zeta(s_j)$ for such a sequence.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(i) gives (ii), (iii) and (iv) directly from the measure definitions and unique factorisation. Conditions (ii) and (iii) are equivalent by multiplying or dividing the masses by their positive positions. Either gives (i) by the finite inversion in \eqref{eq:invert}. Condition (iv) gives (v) by Laplace transformation. Condition (v) gives (vi) and (vii) by evaluation and differentiation.
+
+For (vi) take real logarithms, which are well-defined because all factors are positive. If the primitive data differ, let $a$ be their first discrepancy. The proof of Theorem \ref{thm:unique} uses only a limit to positive infinity. Along this sequence the rescaled difference tends to the nonzero discrepancy at $a$, contradicting equality. For (vii) the identical argument for $Q$ has leading coefficient $a$ times that discrepancy. The derivative bounds in Section 5 ensure a convergent dominating series.
+\end{proof}
+A sequence of exact data with no upper bound is an infinite hypothesis. No finite list of numerical evaluations is being substituted for it.
+
+\detail{Recovering the primitive series without locating its atoms}\label{nav6.2}
+Define $P_{\Lcal}(s)=\sum_j\e^{-s\ell_j}$. Grouping by repetition gives
+\[
+ \log Z_{\Lcal}(s)=\sum_{k\ge1}\frac{P_{\Lcal}(ks)}{k}.
+\]
+The inversion of this relation is the analytic form of removing repeats.
+\begin{equation}
+ P_{\Lcal}(s)=\sum_{d\ge1}\frac{\mu(d)}d \log Z_{\Lcal}(ds),\qquad \Re s>b .
+ \label{eq:primeanalytic}
+\end{equation}
+For $\sigma=\Re s>b$ and $r\ge1$ one has $P_{\Lcal}(r\sigma)\le \e^{-(r-1)a\sigma}P_{\Lcal}(\sigma)$. After substitution the absolute sum is at most
+\[
+ P_{\Lcal}(\sigma)\sum_{r\ge1}\frac{d(r)}r\e^{-(r-1)a\sigma},
+\]
+where $d(r)$ counts positive divisors and $d(r)\le r$. Hence rearrangement is justified. The coefficient at $P_{\Lcal}(rs)$ is $\sum_{d\mid r}\mu(d)/r$, as required.
+
+\head{A computable truncation bound}
+Put $z=\e^{-a\sigma}$. Truncating \eqref{eq:primeanalytic} after $D$ terms, bound each logarithm at $d\sigma$ by $P_{\Lcal}(\sigma)z^{d-1}/(1-z^d)$. Then
+\[
+ |R_D|\le
+ \frac{P_{\Lcal}(\sigma)z^D}{(D+1)(1-z)(1-z^{D+1})}.
+\]
+For the target at real $\sigma>1$ one can replace the unknown $P_{\PP}(\sigma)$ by the upper bound $\zeta(\sigma)-1$. This controls the series tail for a known lower bound on the lengths. It does not control measurement errors in the input values.
+
+\head{Why changing the product convention matters}
+With a convention using $Z^{-1}$, the logarithmic masses change sign. With signed orbit weights, cancellation can remove genuine primitive objects from the record. Two objects of equal length with opposite logarithmic weights are invisible at every repeat. The inverse theorem as a statement about physical counts needs the specified positive unit weights.
+
+\detail{Direct reconstruction and its numerical limits}\label{nav6.3}
+Suppose a positive discrete measure $D$ has a smallest atom at $a$ of mass $w$ and Laplace transform $F(s)$ finite at some real $s_0$. Let $g>0$ be the separation to the next distinct atom. For real $s\ge s_0$,
+\[
+ 0\le \e^{sa}F(s)-w\le
+ \e^{-(s-s_0)g}\bigl(\e^{s_0a}F(s_0)-w\bigr).
+\]
+Indeed every remaining term contains a factor $\e^{-(s-s_0)(u-a)}$ at its own location $u\ge a+g$. For a single atom the error vanishes identically. Consequently
+\[
+ a=-\lim_{s\to\infty}\frac{\log F(s)}s,\qquad
+ w=\lim_{s\to\infty}\e^{sa}F(s).
+\]
+Subtracting $w\e^{-sa}$ and repeating recovers every atom in order. With $F=\log Z$ one may also subtract the entire contribution $-w\log(1-\e^{-sa})$ of the shortest primitive length and all its repetitions. The residual is a positive series for the remaining primitive objects.
+
+\head{An example of the cancellation}
+In the prime model the first primitive contribution is $-\log(1-2^{-s})$. Subtracting $2^{-s}$ alone leaves $4^{-s}/2$, which belongs to the first object. Subtracting the full logarithm removes this term as well as all higher powers. The next primitive contribution is $-\log(1-3^{-s})$.
+
+\head{The precision cost}
+If $F(s)$ is known with an additive error no larger than $\eta$, the error in $\e^{sa}F(s)$ can be as large as $\eta\e^{sa}$. Increasing $s$ suppresses the tail and simultaneously magnifies fixed instrumental noise. For a given target precision one needs bounds on the noise and on $g$. An exact limiting theorem alone does not provide either.
+
+Even the common time unit requires calibration. Multiplying all lengths by $\lambda$ gives $Z_{\lambda\Lcal}(s)=Z_{\Lcal}(\lambda s)$. If the smallest peak is missed, identifying the next peak with $\log 2$ incorrectly rescales every subsequent comparison. Detection completeness is a condition on the measurement apparatus.
+
+\unit{Necessary conditions and excluded systems}\label{nav7}
+\label{sec:exclude}
+The exact spectrum implies more than an average count. Define $N(T)=\#\{\ell\in\mathcal L_{\rm prim}:\ell\le T\}$, including multiplicities. Equation \eqref{eq:target} and the prime number theorem \cite{pnt} imply
+\begin{equation}
+ N(T)=\pi(\e^T)\sim \frac{\e^T}{T},\qquad
+ \lim_{T\to\infty}\frac{\log N(T)}{T}=1 .
+ \label{eq:pnt}
+\end{equation}
+Replacing one length by a different length leaves this asymptotic unchanged. It would nevertheless violate Theorem \ref{thm:unique}. In dimensional time the exponential rate in the limit is $1/\tau$.
+
+\begin{prop}[Obstruction from rational rank]\label{prop:rank}
+If all candidate primitive periods belong to the $\QQ$-linear span of a fixed list of $r$ real numbers, no choice of $\tau>0$ satisfies \eqref{eq:target}. Indeed at most $r$ distinct scaled prime periods can occur.
+\end{prop}
+\begin{proof}
+By Proposition \ref{prop:indep}, any $r+1$ distinct numbers $\tau\log p$ are independent over $\QQ$. They cannot lie in a space of dimension at most $r$.
+\end{proof}
+For a directed graph with finitely many edges of fixed travel times $a_1,\ldots,a_r$, a closed path takes $\sum_j n_j a_j$ with integral traversal counts. The proposition excludes this entire class, regardless of the complexity of its allowed paths. The same applies to a symbolic suspension whose time per step takes finitely many values. It does not exclude a smooth finite-dimensional system with a continuously varying return time. Spatial dimension and rational rank of periods are different quantities.
+
+\head{Why the number of dimensions cannot be inferred}
+Given any candidate flow, form a flow on $M\times\RR^d$ by
+\[
+ \widetilde\phi_t(x,v)=(\phi_t(x),\e^{-t/\tau}v).
+\]
+For $t>0$ a periodic point must have $v=0$. All old periods persist, and none are added. Thus in a class permitting noncompact extensions even the complete primitive spectrum leaves the ambient dimension undetermined. This construction does not settle inverse problems subject to compactness or additional geometric constraints.
+
+A second consequence is that an exactly periodic global clock cannot supply every prime period as an integer number of ticks. An approximate simulation can still produce closely spaced numerical values. The proposition is about exact equality only.
+
+For instance, a map iterated once per unit of time can have arbitrarily large prime \emph{integer} periods. These still have rational rank one. Observing primitive cycles of sizes $2,3,5,\ldots$ would test a different claim from observing primitive periods $\log 2,\log 3,\log 5,\ldots$ in continuous time.
+
+
+\detail{A symmetry obstruction to unit multiplicity}\label{nav7.1}
+A second exclusion uses symmetry and has no rank assumption. Let $J$ be an involution of the state space with $J\phi_t=\phi_{-t}J$. Suppose $J$ has no fixed points on the nonstationary periodic set. Count oriented flow orbits individually, identifying starting positions only by time translation.
+
+\begin{prop}[Time reversal pairs orbits]\label{prop:pair}
+Under these assumptions every finite multiplicity in the primitive period multiset is even. In particular the prime spectrum with unit multiplicity is impossible.
+\end{prop}
+\begin{proof}
+A time fixes $Jx$ exactly when its negative fixes $x$. Hence $J$ preserves least periods. If the orbit of $x$ were mapped to itself we could write $Jx=\phi_a x$. Then
+\[
+ J(\phi_{a/2}x)=\phi_{-a/2}Jx=\phi_{a/2}x ,
+\]
+contradicting the assumption. Thus $J$ acts on the set of orbits of each fixed least period as a fixed-point-free involution. Each pair contains two distinct members.
+\end{proof}
+For a complete Riemannian manifold, the geodesic flow on unit tangent vectors has $J(x,v)=(x,-v)$. The geodesic equation is invariant under reversal of the affine parameter, and a unit vector never equals its negative. If the proposed system counts both directions separately, it fails the unit multiplicity test. Counting unoriented geodesics removes this particular obstruction. That is a change in the mathematical observable and must be specified in advance.
+
+\head{What a universal exclusion would require}
+Rational rank constrains the support of the period measure. Time reversal constrains its masses. Neither rules out all finite-dimensional smooth flows. In fact the arithmetic construction below is smooth component by component, and reversal in each component has fixed points. The two exclusions have different hypotheses and are consistent with that construction.
+
+Knowing a system has an exponential orbit count or a formal zeta function does not establish either obstruction. Each must be checked from the actual evolution law and equivalence relation on orbits.
+
+\unit{An exact model over a finite field}\label{nav8}
+\label{sec:shift}
+Consider the space of doubly infinite sequences over $q$ symbols, where $q$ is a prime power. The shift $\sigma$ sends $(x_j)_{j\in\ZZ}$ to $(x_{j+1})_{j\in\ZZ}$. Every point fixed by $\sigma^n$ is determined by an arbitrary block of $n$ symbols repeated indefinitely. Hence $\#\mathrm{Fix}(\sigma^n)=q^n$. If $P_d$ counts orbits of least period $d$, each contributes $d$ points to this fixed set exactly when $d$ divides $n$. Thus
+\begin{equation}
+ q^n=\sum_{d\mid n}dP_d,\qquad
+ P_n=\frac1n\sum_{d\mid n}\mu(d)q^{n/d}.
+\end{equation}
+
+\head{An independent count in algebra}
+Let $I_d$ count monic irreducible polynomials of degree $d$ over $\FF_q$. The polynomial $X^{q^n}-X$ has derivative $-1$ and as roots precisely the elements of $\FF_{q^n}$. A monic irreducible of degree $d$ divides it exactly when $d\mid n$, by the subfield criterion for finite fields \cite{finite}. Comparing degrees gives $q^n=\sum_{d\mid n}dI_d$. Inversion gives $P_n=I_n$ for every $n$.
+
+For $q=2$ and $n=3$, two of the eight words are constant. The other six form two primitive orbits of size three. The two monic irreducible cubics are $X^3+X+1$ and $X^3+X^2+1$. Both lack a root in $\FF_2$, which suffices for cubics.
+
+\head{A precise boundary of the example}
+For $|z|<1/q$ expansion of the logarithm and the count above give
+\[
+ \log\prod_{d\ge1}(1-z^d)^{-P_d}
+ =\sum_{n\ge1}\frac{q^nz^n}{n}=-\log(1-qz).
+\]
+This gives the zeta function of the polynomial ring after exponentiation and substitution $z=q^{-s}$. Irreducible polynomials play the role that primes play for integers. The equality counts objects by degree and supplies no canonical pairing of individual objects. A suspension with time $\log q$ per shift has lengths $d\log q$. Proposition \ref{prop:rank} prevents those lengths from reproducing ordinary prime logarithms.
+
+\head{Checking a nontrivial composite degree}
+For $n=6$ the proper divisors are $1,2,3$. Previously counted orbits use $1\cdot2+2\cdot1+3\cdot2=10$ of the $64$ points fixed by $\sigma^6$. The remaining $54$ yield $9$ primitive orbits. Thus subtracting repetitions is indispensable even when the total number of fixed points is known exactly.
+\begin{center}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+Degree $d$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\\midrule
+$2^d$ & 2&4&8&16&32&64&128&256\\
+$P_d=I_d$ & 2&1&2&3&6&9&18&30\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\detail{A second proof by unique factorisation of polynomials}\label{nav8.1}
+The finite-field comparison can be derived without counting roots in extension fields. The Euclidean algorithm in $\FF_q[X]$ is valid because the leading coefficient of a nonzero divisor is invertible. The argument of Lemma \ref{lem:bez}, using degree and making generators monic, implies that every monic polynomial factors uniquely into monic irreducibles.
+
+There are $q^n$ monic polynomials of degree $n$, since their $n$ lower coefficients are freely chosen. In the ring of formal power series,
+\[
+ \frac{1}{1-qz}=\sum_{n\ge0}q^nz^n
+ =\prod_{P\ {\rm monic\ irreducible}}(1-z^{\deg P})^{-1}
+ =\prod_{d\ge1}(1-z^d)^{-I_d}.
+\]
+Every coefficient uses only finitely many factors. Taking the formal logarithmic derivative and multiplying by $z$ gives
+\[
+ \frac{qz}{1-qz}=\sum_{d\ge1}\frac{d I_d z^d}{1-z^d}.
+\]
+The coefficient of $z^n$ reproduces the divisor recurrence. Thus the shift and polynomial proofs use the same integer sequence for independently stated reasons.
+
+\head{Why the repeat weight is forced in the shift}
+The fixed-point sum $\sum_{n\ge1}\#\Fix(\sigma^n)z^n/n$ counts a primitive orbit of length $d$ once at each of its $d$ possible initial positions whenever $n=kd$. Dividing by $n$ leaves $d/(kd)=1/k$. This gives a dynamical origin for the log weight before any comparison with arithmetic.
+
+One can turn the shift into a continuous-time flow by taking pairs $(x,u)$ with $0\le u\le\log q$ and identifying $(x,\log q)$ with $(\sigma x,0)$. Translation in $u$ crosses to the next sequence at the identification. A closed trajectory can return only after an integer number of crossings. It has least period $d\log q$ exactly when $x$ has least shift period $d$. This establishes the length claim used above and explains why this precise control example cannot have the ordinary prime spectrum.
+
+\unit{What arithmetic dynamics already supplies}\label{nav9}
+Deninger's work gives a much closer precedent for the proposed ordinary prime periods \cite{deninger,talk}. The relevant correspondence involves closed points of an arithmetic scheme. In the basic example $\operatorname{Spec}\ZZ$, the closed points are the ideals $(p)$, the residue field is $\ZZ/p\ZZ$ and its cardinality is $p$. Thus the geometric norm of the point is $p$. An Euler factor attached to that point is
+\[
+ (1-N(p)^{-s})^{-1}=(1-\e^{-s\log p})^{-1}.
+\]
+This calculation explains where the target lengths enter the geometry.
+
+The construction described in \cite{deninger,talk} associates infinite-dimensional real dynamical systems to arithmetic data. In the case of ordinary primes, periodic orbits occur in compact families indexed by primes. The members of the family for $p$ have period $\log p$. This is a substantial existence result for the arithmetic formulation of the problem. Counting individual members of a family can differ from assigning the entire family multiplicity one.
+
+\head{Which claim remains open here?}
+There are three possible objectives.
+\begin{enumerate}
+\item \textbf{Arithmetic realisation.} Starting from a ring or scheme, recover its closed points as dynamical families. This is the direction illustrated by Deninger.
+\item \textbf{Independent origin.} Begin with a geometric or physical law motivated without the arithmetic target. Show how the families, their normalisation and their counting rule follow from that law.
+\item \textbf{Physical identification.} Derive how the families affect an independently measurable quantity in a defined physical system. This must say which measurements, if any, reveal periods rather than energies or statistical weights.
+\end{enumerate}
+The second and third objectives are extra requirements of this reading of the Laniakean proposal. They do not describe an omission in the aim of the arithmetic construction.
+
+An observer could also be given a spectrum without the underlying space. Section 7 shows that even exact data may be shared by different spaces. A reconstruction theorem would need to specify equivalence of models, for example conjugacy of flows preserving the time scale, and restrictions on the allowed spaces. No assertion of unique reconstruction is made here.
+
+
+\detail{An explicit arithmetic realisation}\label{nav9.1}
+\label{sec:construction}
+We now construct a flow using all normalised non-Archimedean absolute values on the rational field. The definition requires no table of primes or assigned period list. Arithmetic enters through the field, its absolute values and a normalisation by additive index. This is an elementary model of the arithmetic claim. The related scaling-site construction of Connes and Consani has much more structure \cite{scaling,knots}. No identification of its ambient space with ours is asserted.
+
+\begin{dfn}
+A nontrivial non-Archimedean absolute value is a function $v:\QQ\to[0,\infty)$ with $v(x)=0$ exactly at $0$, satisfying
+\[
+ v(xy)=v(x)v(y),\qquad
+ v(x+y)\le\max\{v(x),v(y)\},
+\]
+and taking a value different from one on some nonzero rational. Set $B_v=\{x:v(x)\le1\}$. For nonzero $a\in B_v$ impose the normalisation
+\begin{equation}
+ [B_v:aB_v]<\infty,\qquad v(a)=[B_v:aB_v]^{-1}.
+ \label{eq:norm}
+\end{equation}
+The index counts additive cosets. Let $\Vcal$ be the set of all such normalised values, topologised by pointwise convergence.
+\end{dfn}
+
+Multiplicativity gives $v(1)=1$, $v(-1)=1$ and $v(x^{-1})=1/v(x)$ for $x\ne0$. The strong triangle inequality makes $B_v$ an additive group, and multiplicativity makes it a ring. As a result $aB_v$ is an additive subgroup. Define
+\begin{equation}
+ Y=(\Vcal\times\RR_{>0})/\!\sim,\quad
+ (v,r)\sim(v',r')\ \Longleftrightarrow\
+ v=v',\quad r'/r\in v(\QQ^\times).
+ \label{eq:modelspace}
+\end{equation}
+Give $Y$ the quotient topology. The proposed evolution is $\Phi_t[v,r]=[v,\e^t r]$.
+
+\begin{thm}[Arithmetic realisation]\label{th:arith}
+This prescription gives a continuous real flow. Its nonstationary orbits have primitive lengths $\log p$, with one orbit for every ordinary prime and no other orbits. The full orbit product is $\zeta(s)$ for $\Re s>1$.
+\end{thm}
+The next three subsections prove the assertion. The normalisation, the time law and the count of orbits each enter separately.
+
+\detail{Classification of the absolute values}\label{nav9.2}
+We give the required non-Archimedean case of the classification directly. For the general classification of absolute values on $\QQ$ see \cite{ost}.
+
+\begin{lem}\label{lem:val}
+Every nontrivial non-Archimedean absolute value on $\QQ$ has the form
+\[
+ v(x)=c^{\ord_p x}\quad(x\ne0)
+\]
+for exactly one prime $p$ and one real $c\in(0,1)$. Conversely every such choice defines a nontrivial non-Archimedean absolute value when $v(0)=0$.
+\end{lem}
+\begin{proof}
+The strong triangle inequality applied repeatedly to $1$ gives $v(n)\le1$ for each integer $n$. If equality held for every nonzero integer, taking ratios would make the value trivial. Hence
+\[
+ I_v=\{n\in\ZZ:v(n)<1\}
+\]
+is nonzero. It is a proper ideal since $1\notin I_v$, the difference of two members again has value less than one, and multiplication by an integer does not increase the value. Also $ab\in I_v$ implies $a\in I_v$ or $b\in I_v$.
+
+Write $I_v=m\ZZ$ with $m$ the least positive member, using division with remainder. A decomposition $m=ab$ with $1<a,b<m$ contradicts the last property and minimality. Therefore $m=p$ is a prime. Every integer $u$ coprime to $p$ has value one. Writing a nonzero rational as $p^k a/b$ with integers $a,b$ both coprime to $p$ gives $v(x)=v(p)^k$. Define $\ord_p x=k$ and $c=v(p)$. This proves the necessity and uniqueness.
+
+Conversely, prime exponents add under multiplication. For $x+y\ne0$, taking out the smaller common power of $p$ and using a denominator coprime to $p$ gives $\ord_p(x+y)\ge\min(\ord_p x,\ord_p y)$ when $x,y\ne0$. Raising $c\in(0,1)$ to these exponents reverses the inequality. The cases involving zero follow directly.
+\end{proof}
+This step derives a prime label for each admissible value. It has not yet determined the physical or mathematical duration associated with that label.
+
+\detail{The index calculation and the origin of the logarithm}\label{nav9.3}
+By Lemma \ref{lem:val}, $B_v$ is the local ring $\ZZ_{(p)}$ of fractions with denominator coprime to $p$. This is a subring of $\QQ$. No completion is required. For $a\ne0$ in this ring, write $a=p^k u$, $k\ge0$, where $u$ is invertible in $B_v$. Consequently $aB_v=p^kB_v$.
+
+\begin{lem}\label{lem:index}
+For $k\ge0$ the index $[B_v:p^kB_v]$ is $p^k$. In particular the unique normalisation \eqref{eq:norm} is $v(p)=p^{-1}$.
+\end{lem}
+\begin{proof}
+For $k=0$ the index is one. For $k>0$ define the reduction map
+\[
+ B_v\longrightarrow \ZZ/p^k\ZZ,\quad
+ a/b\longmapsto (a\bmod p^k)(b\bmod p^k)^{-1}.
+\]
+The inverse exists by B\'ezout. Cross multiplication of equal fractions proves independence of the representative. This additive homomorphism is onto since integers map to every class. Its kernel consists exactly of the fractions whose numerator is divisible by $p^k$, namely $p^k B_v$. The quotient has $p^k$ elements. Setting $a=p$ in \eqref{eq:norm} forces $v(p)=p^{-1}$, and the index computation verifies the condition for every nonzero $a\in B_v$.
+\end{proof}
+Thus
+\[
+ v(\QQ^\times)=p^{\ZZ},\qquad
+ \{\log v(x):x\in\QQ^\times\}=(\log p)\ZZ.
+\]
+The index fixes a multiplicative scale. The passage to an additive scale is forced up to a common constant by continuity and the group law. Indeed, for a continuous homomorphism $b:\RR_{>0}\to(\RR,+)$, $f(t)=b(\e^t)$ is additive. On rationals $f(q)=qf(1)$, and by continuity this holds for all real arguments. Hence $b(r)=f(1)\log r$.
+
+A positive change of the common time unit multiplies every period by the same constant. The index condition rules out choosing a separate exponent for each prime within this arithmetic model.
+
+\detail{Continuity, stabilisers and multiplicities}\label{nav9.4}
+\begin{proof}[Completion of the proof of Theorem \ref{th:arith}]
+The classification and index lemmas identify $\Vcal$ with one value $v_p$ for each prime. The pointwise topology is discrete on this set. Indeed the condition $v(p)<1$ is open and isolates $v_p$. For fixed $v_p$, the logarithm of the scale coordinate identifies its fibre in $Y$ homeomorphically with
+\[
+ Y_p=\RR/(\log p)\ZZ .
+\]
+The reason is that $\log$ is a homeomorphism taking precisely the equivalence classes of \eqref{eq:modelspace} to additive cosets. Quotient maps in both descriptions are open since the saturation of any open set is a union of translates. The components are open and closed, so the whole space is their topological sum.
+
+The evolution is well-defined because multiplying both scale representatives by $\e^t$ preserves their ratio. In the additive coordinate it is translation by $t$, jointly continuous by the open quotient property. The identity and composition laws follow from $\e^{t+u}=\e^t\e^u$. For any two positive representatives $r,r'$ in the same fibre, $t=\log(r'/r)$ takes the first to the second. Hence each fibre is exactly one orbit.
+
+The stabiliser of $[v_p,r]$ is determined by
+\[
+ \Phi_t[v_p,r]=[v_p,r]\ \Longleftrightarrow\
+ \e^t\in p^{\ZZ}\ \Longleftrightarrow\ t\in(\log p)\ZZ.
+\]
+Its least positive element is $\log p$. There are no stationary points. The number of primitive objects up to length $R$ is finite, bounded by $\lfloor \e^R\rfloor$. For $\sigma>1$, $\sum_p p^{-\sigma}\le\sum_{n\ge2}n^{-\sigma}<\infty$. Section 5 therefore applies, and the orbit product is exactly the Euler product.
+\end{proof}
+
+\head{What is projected}
+The invariant of a state retained here is $\exp(\min(G_x\cap\RR_{>0}))$. It is constant on each orbit and discards the phase within that orbit. It is a quotient by the dynamics. The integer label is supplied by the residue index computed above. No additional direction in physical space is inferred from the quotient.
+
+\detail{A trace calculation for the constructed dynamics}\label{nav9.5}
+The previous proof chooses the conventional dynamical product. We now derive the repeat weights by a second route using the actual translation operators. There is a technical issue. Translation at a fixed time on an infinite-dimensional Hilbert space is unitary and has no ordinary trace. We first integrate in time and initially restrict the set of components.
+
+Fix a period $L$ and use Lebesgue measure on a fundamental interval $[0,L)$. Let $\mathcal H_L=L^2(\RR/L\ZZ)$ and define $U_L(t)g(x)=g(x+t)$. The Fourier basis $e_m(x)=L^{-1/2}\e^{2\pi\ii mx/L}$, $m\in\ZZ$, diagonalises these translations. They are unitary and strongly continuous, first on finite Fourier sums and then on their closure by the uniform norm bound one.
+
+For $f\in C_c^\infty((0,\infty))$ extend $f$ by zero to $\RR$ and set $A_L(f)g=\int f(t)U_L(t)g\,\dd t$ as an integral of vectors. Its operator norm is at most $\int|f|$.
+
+\begin{prop}[Trace on a single component]\label{pr:component}
+$A_L(f)$ is trace class and
+\[
+ \Tr A_L(f)=L\sum_{k\ge1}f(kL).
+\]
+\end{prop}
+\begin{proof}
+The eigenvalues are $a_m=\int f(t)\e^{2\pi\ii mt/L}\dd t$. For $m\ne0$, integrating by parts twice bounds $|a_m|$ by $(L/(2\pi m))^2\int|f''|$. Thus the diagonal is absolutely summable. Periodise $f$ as $F(x)=\sum_{k\in\ZZ} f(x+kL)$. This smooth periodic function has Fourier coefficients $a_{-m}/L$ by integration over a fundamental interval. The series converges absolutely and represents $F$ by completeness. Evaluation at zero yields $\sum_m a_m=L F(0)$. The support removes $k\le0$.
+\end{proof}
+This is the periodic version of Poisson summation \cite{poisson}. The factor $L$ is the size of the starting-position interval. It is present at every repeat, regardless of $k$.
+
+\detail{A distribution on positive return times}\label{nav9.6}
+Use the arithmetic flow of Theorem \ref{th:arith}. For $R>0$ take the finite direct sum of the integrated operators for $L=\log p\le R$. Its trace is
+\[
+ \mathcal T_R(f)=\sum_{\log p\le R}(\log p)\sum_{k\ge1}f(k\log p).
+\]
+If $\supp f\subset[a,b]\subset(0,\infty)$, every summand for $L>b$ vanishes by Proposition \ref{pr:component}. Thus the scalar traces stabilise exactly for $R\ge b$. Their limit is
+\begin{equation}
+ \mathcal T(f)=\sum_{p,k\ge1}(\log p) f(k\log p)
+ =\sum_{n\ge2}\Lambda(n)f(\log n).
+ \label{eq:trueTrace}
+\end{equation}
+On any fixed compact interval this functional is bounded by a finite constant times $\sup |f|$. It defines a locally finite positive measure on positive times. It equals $Q_{\PP}$ in \eqref{eq:measures}.
+
+\head{Why the cutoff is necessary}
+If $\int f\ne0$, every component contributes an eigenvector of constant spatial value with eigenvalue $\int f$. The infinite direct sum has infinitely many orthogonal unit vectors on which the image has the same positive norm. It is not compact and therefore cannot be trace class. The stabilised scalar trace is a specified distributional operation. It is not justified to write it as an ordinary trace of the untruncated direct sum.
+
+\head{Recovering the logarithmic weights}
+With $\sigma>1$ the positive-time measure is exponentially integrable, by comparison with $\sum_{n\ge2}(\log n)n^{-\sigma}$. Hence
+\[
+ \int \e^{-su}\mathcal T(\dd u)=-\frac{\zeta'(s)}{\zeta(s)},\qquad
+ \int \frac{\e^{-su}}u\mathcal T(\dd u)=\log\zeta(s).
+\]
+The first identity follows from \eqref{eq:mangoldt}. In the second, division by the return time $u=kL$ gives $L/(kL)=1/k$ and \eqref{eq:Euler} applies. Equivalently integrate the first identity from $s$ to $s+\infty$ along the real direction. Absolute convergence and $u\ge\log 2$ justify the exchange.
+
+\detail{What the normalisation contributes}\label{nav9.7}
+The construction has a controlled freedom. Drop condition \eqref{eq:norm} and choose one representative of each equivalence class under positive powers of an absolute value. Lemma \ref{lem:val} permits any choice $v_p(p)=c_p\in(0,1)$. The stabiliser calculation then gives least period $-\log c_p$. The choice $c_p=\e^{-b_p}$ realises any prescribed positive list $b_p$ on these components. If all representatives were retained, there would be a continuum of allowed scales for a single prime.
+
+\begin{prop}[Effect of a common renormalisation]
+Replace \eqref{eq:norm} by $v(a)=[B_v:aB_v]^{-\alpha}$ with a common $\alpha>0$. Then the primitive lengths are $\alpha\log p$ and the product is $\zeta(\alpha s)$ for $\Re s>1/\alpha$. In particular the abscissa is $1/\alpha$.
+\end{prop}
+\begin{proof}
+The ring is unchanged by a positive power. The index computation gives $v(p)=p^{-\alpha}$. The image group is $p^{\alpha\ZZ}$. Taking logarithms yields the lengths. Substitution gives the product. At real $s=1/\alpha$ the integer series is harmonic, so the convergence boundary is exact.
+\end{proof}
+
+\head{What the proof uses}
+The selection of a prime is a property of the ideal $I_v$. The spacing of the return times is a property of the index normalisation. Their additive parametrisation is a property of multiplicative scaling. Each step can be located in the proof. Removing the index condition leaves the prime labels intact but destroys the predicted lengths.
+
+This is a stronger conclusion than matching a finite list numerically. It is weaker than deriving the arithmetic from an independently motivated physical field equation. One could reasonably take rational scaling and its local norms to be fundamental postulates. In that interpretation the arithmetic theorem is a consequence of the postulates, and their physical justification remains a separate question. No choice of names for the coordinates can supply that justification.
+
+\detail{A compact connected extension with identical periods}\label{nav9.8}
+The arithmetic flow has many open components. We show that the formal requirements of connectedness and compactness alone do not resolve the problem of origin.
+
+\begin{prop}\label{prop:cone}
+There is a compact path-connected Hausdorff space supporting a continuous flow with exactly the nonstationary primitive orbit multiset of Theorem \ref{th:arith}.
+\end{prop}
+\begin{proof}
+Each component $Y_p$ is compact as a continuous image of $[0,\log p]$, and Hausdorff since the subgroup of translations is closed and discrete. Their topological sum $Y$ is locally compact. Form its one-point compactification $K=Y\cup\{\infty\}$. Extend the flow by fixing $\infty$. Any compact subset of $Y$ lies in finitely many components by the open cover by components. Their union is compact and invariant. Complements of such unions give invariant neighbourhoods of $\infty$, proving joint continuity there.
+
+On $K\times[0,1]$ use the product of this flow with
+\[
+ h_t(r)=\frac{\e^t r}{1-r+\e^t r}.
+\]
+Both endpoints are fixed and $h_{t+u}=h_t h_u$, since on the interior $r/(1-r)$ is multiplied by $\e^t$. Collapse $K\times\{0\}$ to a single point. This identifies a closed compact set in a compact Hausdorff space, so the quotient is compact Hausdorff. Every point is joined to the collapsed point by a radial path.
+
+The product action descends because the collapsed set is invariant. To see continuity, restrict time to any compact interval. The product of that interval with the quotient map is a continuous surjection from a compact space to a Hausdorff space and is therefore a quotient map. Continuity descends there and hence locally for all times. For $0<r<1$ and $t>0$ the coordinate strictly increases, so no such point is periodic. On $r=1$ the old periods persist. The apex and $(\infty,1)$ are stationary.
+\end{proof}
+This extension is purely topological. No smooth manifold, transitivity or physical conservation law has been established. It illustrates the need to state those hypotheses if they are intended to do explanatory work.
+
+\detail{A measured response that would require additional physics}\label{nav9.9}
+To connect the exact construction to a possible observation, choose finitely many components $F$ with lengths $L_j$ and let $b_j$ specify a coupling to each one. An ideal impulse returning after every traversal with survival factor $0<r_j<1$ per traversal defines a response
+\[
+ K=\sum_{j\in F} b_j\sum_{k\ge1} r_j^k\delta_{kL_j}.
+\]
+This is a forward model for an instrument. It is an additional assumption. For $\Re s\ge0$, geometric summation gives
+\[
+ \widehat K(s)=\sum_{j\in F}
+ \frac{b_jr_j\e^{-sL_j}}{1-r_j\e^{-sL_j}} .
+\]
+Taking $b_j=L_j$ and $r_j=\e^{-\kappa L_j}$ gives the negative logarithmic derivative of the finite orbit product at $s+\kappa$. For the full arithmetic list the limit holds in $\Re s+\kappa>1$. A detector that weights all components equally instead records a different series.
+
+\head{Distinguishing the idealisation from a measurement}
+In this example a unit-area pulse shape $h$ with compact support replaces $K$ by $h*K$. For causal $h$ this multiplies the transform by $\widehat h(s)$. If the support widths exceed the gap between two return times, peak identification becomes ambiguous. Unknown $b_j$ can suppress a primitive orbit entirely. A fitted frequency response cannot be compared directly with the unweighted product unless the gains and pulse shape are independently controlled.
+
+\head{The specific open problem}
+Derive the states, index scale and coupling from a candidate physical theory chosen on independent grounds. The arithmetic model has now fixed an ideal response, including all repetitions, so there is a definite formula to test. It has supplied no material system in which a detector must realise the postulated gains. A deliberately programmed set of delays would demonstrate the response law of the device. Its success would not establish a common origin of matter and arithmetic.
+
+\detail{Does the construction require higher dimensions?}\label{nav9.10}
+The state of the basic model consists of a discrete choice of absolute value and a continuous scale coordinate modulo its stabiliser. Locally, each component is one-dimensional. One continuous coordinate and a discrete label do not establish that extra spatial dimensions exist.
+
+\begin{prop}[Limits of continuous extraction]
+Suppose a connected state space $X$ has a continuous map into the positive integers with their usual subspace topology. Its image is a singleton. More specifically, no continuous map on the compact extension of Section 9.8 can take the value $p$ on each arithmetic orbit, even if its codomain is enlarged to $\RR$.
+\end{prop}
+\begin{proof}
+A continuous image of a connected space is connected, and a subset of the integers with two distinct points is disconnected by a cut between them. For the second assertion, a real-valued continuous function on a compact space is bounded. Values on the proposed orbits would include all primes, which are unbounded.
+\end{proof}
+The prime record is continuous on the disjoint union $Y$ because it is constant on open components. On the compact extension it is defined on the nonstationary periodic subset. The point added at infinity and the other nonperiodic states cannot all be assigned finite real values while preserving continuity. There is no conflict with the preceding construction.
+
+\head{What a genuine extra dimension would have to do}
+Section 7 adds arbitrarily many contracting coordinates with no effect on periods. Projecting away these coordinates commutes with the flow. An observation depending only on the original factor cannot detect them. By contrast, consider an extra variable $z$ constant along the motion and a time law $\dot u=1+z^2$ in a component of length $L$. At a fixed $z$ the period becomes $L/(1+z^2)$. Allowing every real $z$ produces a continuum of periods and destroys local finiteness.
+
+One extension makes the extra variables undetectable through this record. The other makes them observable but violates the arithmetic law. A stronger higher-dimensional proposal would need a coupling that both preserves the primitive spectrum and changes another measurable quantity. That additional constraint is absent from a bare existence theorem for orbit lengths.
+
+\unit{Prime powers and the zeros of the zeta function}\label{nav10}
+Write $\psi(x)=\sum_{n\le x}\Lambda(n)$ and $\psi_0(x)=(\psi(x^-)+\psi(x^+))/2$. The half-weight convention matters at prime powers. The classical explicit formula for $x>1$ \cite{explicit} is
+\begin{equation}
+ \psi_0(x)=x-\lim_{T\to\infty}\sum_{\substack{\rho\\|\Im\rho|\le T}}\frac{x^\rho}{\rho}
+ -\log(2\pi)-\tfrac12\log(1-x^{-2}).
+ \label{eq:explicit}
+\end{equation}
+The sum is over nontrivial zeros counted with multiplicity in symmetric order. Use the prescribed limiting procedure. The sum is generally not absolutely convergent.
+
+\head{Origin of the terms}
+Perron inversion starts from \eqref{eq:mangoldt} on a line $\Re s=b>1$, with integrand $-(\zeta'/\zeta)(s)x^s/s$ and normalisation $1/(2\pi\ii)$. On moving the line left, the pole of $\zeta$ at $1$ contributes $x$. A zero of multiplicity $m$ contributes $-m x^\rho/\rho$. The pole of $1/s$ gives $-\zeta'(0)/\zeta(0)=-\log(2\pi)$. The trivial zeros give
+\[
+ \sum_{k\ge1}\frac{x^{-2k}}{2k}=-\tfrac12\log(1-x^{-2}).
+\]
+This accounts for the residues. Bounds on the displaced contour and the symmetric limit are supplied by the cited theorem.
+
+\head{What a spectral interpretation requires}
+Put $u=\log x$. Under the critical-line condition $\rho=\tfrac12+\ii\gamma$, the paired contribution of the zeros at heights $\pm\gamma$, per unit multiplicity, is
+\[
+ -2\e^{u/2}\Re\left(\frac{\e^{\ii\gamma u}}{1/2+\ii\gamma}\right).
+\]
+Thus $\gamma$ is an angular frequency in the variable $u$. The prime data instead enter as lengths $\log p$ and repetitions. Interchanging these roles would change the proposed model. The critical-line condition fixes the common real exponent. Coefficients, cancellations and the choice of observable remain essential.
+
+A physical clock would require an additional map from $u$ to measured time. A self-adjoint operator with the ordinates inserted on its diagonal would reproduce the numbers by construction. An independent spectral explanation must derive its operator, domain, multiplicities and trace identity from other assumptions.
+
+
+\detail{A smooth explicit formula for the return trace}\label{nav10.1}
+We now relate the actual trace in \eqref{eq:trueTrace} to the zeros. This version uses smooth compactly supported observables. It avoids the convention for discontinuities in the pointwise formula \eqref{eq:explicit} and makes the sum over the zeros absolutely convergent.
+
+\begin{thm}[Positive-time trace formula]\label{th:explicit}
+For $f\in C_c^\infty((0,\infty))$ define $F(z)=\int_0^\infty f(u)\e^{zu}\dd u$. With zeros repeated according to multiplicity,
+\begin{equation}
+ \mathcal T(f)=F(1)-\sum_{\rho} F(\rho)-\sum_{j\ge1}F(-2j).
+ \label{eq:smoothexp}
+\end{equation}
+Here $\rho$ ranges over the nontrivial zeros of $\zeta$. Both sums converge absolutely.
+\end{thm}
+
+\head{The analytic inputs}
+Use the classical continuation and zero classification of $\zeta$, and Hadamard factorisation for $G(s)=(s-1)\zeta(s)$ \cite{dlmf,hadamard,zeros}. In the precise form needed, $G$ is entire of order one, $G(0)\ne0$, and its zeros $z$ are the nontrivial zeros in $0<\Re z<1$ and the simple zeros $-2j$, $j\ge1$. We use
+\[
+ G(s)=\e^{A+Bs}\prod_z(1-s/z)\e^{s/z},
+ \qquad\sum_z|z|^{-2}<\infty.
+\]
+These classical inputs do not require $\Re\rho=1/2$. We also use Fourier inversion for smooth compactly supported functions.
+
+For $s$ away from the zeros, the logarithmic derivative of one factor is $1/(s-z)+1/z$, which is $O_K(|z|^{-2})$ on a fixed compact set $K$ for large $|z|$. Its derivative is $-1/(s-z)^2$. Local uniform convergence therefore permits a second logarithmic derivative. Since $G=(s-1)\zeta$,
+\begin{equation}
+ \left(\frac{\zeta'}{\zeta}\right)'(s)
+ =\frac1{(s-1)^2}-\sum_z\frac1{(s-z)^2}.
+ \label{eq:had}
+\end{equation}
+Differentiating twice removes the unknown linear factor in the logarithm and supplies the convergence needed below.
+
+\detail{Justification of the inversion and all exchanges}\label{nav10.2}
+\begin{proof}[Proof of Theorem \ref{th:explicit}]
+Fix $b>1$. Let $g(u)=f(u)/u$ extended by zero off the positive axis. It is smooth because the support is bounded away from zero. Put $H(s)=\int g(u)\e^{su}\dd u$. Repeated integration by parts gives $|H(b+\ii t)|\le C_N(1+|t|)^{-N}$ for every $N$. Fourier inversion gives
+\[
+ \frac{1}{2\pi}\int_{\RR}H(b+\ii t)\e^{-(b+\ii t)u}\dd t=g(u).
+\]
+Multiply \eqref{eq:had} at $s=b+\ii t$ by $H(s)$ and integrate in $t$ with measure $\dd t/(2\pi)$. On the left the Dirichlet series is $\sum_{n\ge2}\Lambda(n)(\log n)n^{-s}$ by \eqref{eq:mangoldt}. Its absolute majorant $\sum (\log n)^2 n^{-b}$ is finite. Integration therefore gives $\sum_n\Lambda(n)f(\log n)$.
+
+For a term on the right with $\Re z<b$, use
+\[
+ (s-z)^{-2}=\int_0^\infty u\e^{-(s-z)u}\dd u.
+\]
+The absolute double integral is bounded by $\|H(b+\ii\,\cdot)\|_1/(b-\Re z)^2$ up to the common factor $1/(2\pi)$. Inversion gives $\int_0^\infty u g(u)\e^{zu}\dd u=F(z)$, also valid for the pole term $z=1$.
+
+To exchange the sum over nontrivial zeros with integration, write $\gamma=\Im\rho$. For $|\gamma|\ge2$, split at $|t|=|\gamma|/2$. In the inner region $|s-\rho|^{-2}\le4/|\gamma|^2$. Outside, use $|s-\rho|^{-2}\le(b-1)^{-2}$ and the rapid decay of $H$. The resulting integral of absolute values is $O_b((1+|\gamma|)^{-2})$ uniformly in $\Re\rho$. These bounds sum by the Hadamard input. There are only finitely many remaining zeros in the bounded strip, and the trivial zeros are controlled by $\sum_j(b+2j)^{-2}$. This proves all exchanges and both absolute convergence assertions.
+\end{proof}
+
+The derivation uses only positive times. A distribution supported at time zero would be invisible to these test functions. The theorem makes no claim about a regularisation at that endpoint.
+
+\detail{Recovering a prime window and interpreting the zeros}\label{nav10.3}
+For a finite open interval $0<A<B$, the trace is a finite sum there. If its endpoints avoid every $\log(p^k)$, choose smooth functions equal to one on $[A+\delta,B-\delta]$, zero outside $(A,B)$, and bounded by one. For sufficiently small $\delta$ their trace is exactly
+\[
+ \sum_{\e^A<p^k<\e^B}\log p=\psi(\e^B)-\psi(\e^A).
+\]
+For example, choose support in $(\log 3.5,\log 5.5)$ and value one at both $\log4$ and $\log5$. The trace is $\log 2+\log 5=\log 10$. The return at $\log4$ contributes only $\log2$. The equality in \eqref{eq:smoothexp} must give this same value for every such smooth function.
+
+\head{Why sharp endpoints require a theorem}
+The bounds on $H$ in the proof depend on derivatives of the test function. Narrowing its transition regions generally increases those bounds without limit. One cannot pass blindly to a step function term by term on the zero side. The separately cited sharp formula \eqref{eq:explicit} specifies symmetric summation and half weights at jumps. The constant $-\log(2\pi)$ cancels in a difference of counting functions and is absent in the positive-time density.
+
+\head{Two distinct spectra}
+The generator of translations in component $Y_p$ has angular frequencies $2\pi m/\log p$ for $m\in\ZZ$. The right side of \eqref{eq:smoothexp} involves the nontrivial zeros of a meromorphically continued function. The former frequencies have nonzero values tending to zero as $p\to\infty$ with $m=1$. The zeros of $G$ cannot accumulate at any finite point, by analyticity and $G(0)\ne0$. In the critical strip bounded imaginary part places the zeros in a compact set.
+
+Consequently the combined set of component frequencies cannot be the set of zero ordinates. The trace formula connects different spectral descriptions through summation. It supplies no Hamiltonian with the nontrivial zeros as its energy levels and no proof of the critical-line condition.
+
+\unit{Modularity and the Langlands connection}\label{nav11}
+Consider $E:y^2=x^3-x$, with conductor $32$ and LMFDB label $32.\mathrm{a}3$ \cite{lmf,mod}. For an odd prime $p$ the reduction is good. Let $\chi_p$ be the quadratic character with $\chi_p(0)=0$. For each $x$ there are $1+\chi_p(x^3-x)$ solutions for $y$. Including the point at infinity gives
+\begin{equation}
+ N_p=p+1+\sum_{x\in\FF_p}\chi_p(x^3-x),\qquad a_p=p+1-N_p .
+\end{equation}
+For $p=5$ the values of $x^3-x$ are $0,0,1,4,0$ in order. The affine counts $1,1,2,2,1$ give $N_5=8$. For $p=13$ the three zeros occur at $0,1,12$, and exactly $x=5,8$ give nonzero squares. Hence $N_{13}=1+3+4=8$.
+\begin{center}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$p$ &3&5&7&11&13&17&19\\
+\midrule
+$N_p$ &4&8&8&12&8&16&20\\
+$a_p$ &0&$-2$&0&0&6&2&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Modularity over $\QQ$ identifies these traces at every good prime with coefficients of a normalised weight-two newform \cite{mod}. Here, writing $q=\e^{2\pi\ii z}$ for $\Im z>0$, the identified form is \cite{newform}
+\[
+ f(z)=q\prod_{n\ge1}(1-q^{4n})^2(1-q^{8n})^2
+ =q-2q^5-3q^9+6q^{13}+2q^{17}+\cdots .
+\]
+To check the first terms set $v=q^4$. Modulo $v^4$, $f/q$ equals $(1-v)^2(1-v^2)^4(1-v^3)^2$, giving $1-2v-3v^2+6v^3$.
+
+The Langlands programme seeks correspondences between arithmetic representations and automorphic forms in much greater generality. In this example, the prime labels the field of observation. A recovery of all $a_p$ from a flow would require extra information on each orbit. Reproducing only $\log p$ leaves those traces unspecified. Section 12 makes this additional requirement explicit.
+
+\head{The distinction between two types of coefficients}
+For this newform the good-prime recurrence gives $a_{p^2}=a_p^2-p$ \cite{mod}. At $p=5$ it predicts $a_{25}=-1$, as one can verify by expanding the eta product through degree 25. In the logarithm of a local factor, the corresponding second-order coefficient is different. The next section derives it. A proposed dynamical explanation must identify which observable is being computed before comparing the numbers.
+
+The curve example establishes a correspondence at an already specified prime. It puts no additional constraint on the physical return time of an orbit unless a link from the curve to the dynamics is supplied.
+
+
+\detail{The coefficient comparison in full}\label{nav11.1}
+The following separates a direct finite computation from the modularity theorem. For an odd prime $p$, the map $y\mapsto y^2$ on nonzero residues has fibres of size two on its image. Indeed $y^2=z^2$ means $(y-z)(y+z)=0$ in a field, so $y=\pm z$ and the two choices differ for nonzero $z$. Zero has one root. This proves the formula $1+\chi_p(x^3-x)$, with $\chi_p$ taking values $1,-1,0$ on nonzero squares, nonsquares and zero respectively.
+
+The projective equation is $Y^2 Z=X^3-X Z^2$. At $Z=0$ it forces $X=0$, giving exactly $[0:1:0]$. At that point the derivative with respect to $Z$ of $Y^2Z-X^3+XZ^2$ is $Y^2\ne0$. The finite cubic has roots $0,1,-1$, distinct for odd $p$. This also verifies nonsingularity at finite points where $y=0$. At $y\ne0$ the $y$ derivative is nonzero.
+
+\head{All residues at thirteen}
+The nonzero squares modulo thirteen are $1,3,4,9,10,12$. Direct substitution gives
+\begin{center}\small
+\begin{tabular}{@{}r|rrrrrrrrrrrrr@{}}
+$x$ &0&1&2&3&4&5&6&7&8&9&10&11&12\\\midrule
+$x^3-x$ &0&0&6&11&8&3&2&11&10&5&2&7&0\\
+roots &1&1&0&0&0&2&0&0&2&0&0&0&1\\
+\end{tabular}
+\end{center}
+There are seven affine solutions and the point at infinity. For an independent series calculation, the truncation
+\[
+ (1-2v+v^2)(1-4v^2)(1-2v^3)\equiv
+ 1-2v-3v^2+6v^3\pmod{v^4}
+\]
+uses $v=q^4$. Multiplication by $q$ gives the coefficient $6$ at degree thirteen.
+
+The identification of this eta product with the newform for the curve is an external arithmetic input \cite{newform,mod}. These computations check consequences. They cannot replace the all-prime modularity theorem.
+
+\unit{Weighted returns and formal verification}\label{nav12}
+At a good prime of $E$ write $\alpha_p+\beta_p=a_p$ and $\alpha_p\beta_p=p$. In the unnormalised convention the local $L$-factor is
+\[
+ L_p(E,s)=(1-a_pp^{-s}+p^{1-2s})^{-1}.
+\]
+Factoring the denominator gives, for $\Re s$ sufficiently large,
+\begin{equation}
+ \log L_p(E,s)=\sum_{k\ge1}\frac{\alpha_p^k+\beta_p^k}{k}\e^{-sk\log p}.
+ \label{eq:weighted}
+\end{equation}
+A model purporting to recover this curve could assign a two-dimensional linear return map $A_p$ to each primitive family. It must derive $\Tr A_p=a_p$ and $\det A_p=p$ so the numerator is $\Tr(A_p^k)$. For $p=5$ the first trace is $-2$, while $\Tr(A_5^2)=(-2)^2-10=-6$. The second coefficient in \eqref{eq:weighted} is therefore $-3$. Knowing the length alone gives no reason to select this curve or this matrix.
+
+\head{What the verification records establish}
+This is a dated reading of Andrew Sutherland's MIT records, without an independent replay of the submissions.
+\begin{itemize}
+\item The 27 November 2026 record \cite{leanrh} reports completed kernel and statement checks for the submitted Riemann hypothesis proof. Its five named statements concern $\zeta$ and Dirichlet $L$-functions. These checks have a narrower scope than general claims about automorphic $L$-functions.
+\item For the separate \texttt{constantterm/gln} submission at commit \texttt{2e2c0bfdd88e}, the 29 December 2026 record \cite{leangl} reports five passes in eight checks. One check was running and two exceeded a checker's capacity. The definitions in the challenge require mathematical review even where proof checking succeeds.
+\end{itemize}
+A kernel checks derivations under formal definitions. A statement comparison checks the target against a specified challenge. Specialists must still establish that the definitions and quantifiers express the intended theorem. None of the proofs in Sections 2--9 depends on either submission.
+
+Witten's account of geometric Langlands involves gauge theory obtained from a six-dimensional field theory \cite{witten}. The dimensions there have a specific theoretical role. They supply no measurement of the dimension of the source of ordinary primes.
+
+
+\detail{What data must be carried by each return?}\label{nav12.1}
+Let $A$ be a two-dimensional complex matrix, $a=\Tr A$ and $d=\det A$. Set $t_k=\Tr(A^k)$, including $t_0=2$. Cayley--Hamilton gives
+\[
+ t_1=a,\qquad t_k=a\,t_{k-1}-d\,t_{k-2}\quad(k\ge2).
+\]
+In particular $d=(t_1^2-t_2)/2$. Knowledge of the first two traces determines the entire local characteristic polynomial. It need not determine the conjugacy class when the eigenvalue is repeated. A scalar matrix and a Jordan block can have all power traces in common.
+
+\head{Two expansions of the same factor}
+Triangularise $A$ over $\CC$ with diagonal $\alpha,\beta$. The traces are $\alpha^k+\beta^k$, whether or not $A$ is diagonalisable. For $|z|\max(|\alpha|,|\beta|)<1$,
+\[
+ -\log\det(I-zA)=\sum_{k\ge1}t_k z^k/k.
+\]
+By contrast, for $1/\det(I-zA)=\sum c_kz^k$ multiplication gives $c_0=1$, $c_1=a$, $c_k=ac_{k-1}-dc_{k-2}$. At $p=5$ the distinction is visible immediately.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$k$ & $1$ & $2$ & $3$ & $4$\\\midrule
+$t_k$ for $a=-2,d=5$ & $-2$ & $-6$ & $22$ & $-14$\\
+$c_k$ & $-2$ & $-1$ & $12$ & $-19$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The logarithmic coefficient is $t_k/k$. In the curve example $c_k=a_{5^k}$. Two distinct pairs $(p,k)$ cannot have equal lengths $k\log p$ by unique factorisation. Thus once the ordinary prime support is known, the mass at a repeated length identifies its own local trace without mixing with any other prime.
+
+Taking a companion matrix with entries $a_p,p$ always manufactures the right recurrence from already supplied curve data. An independent explanation must predict $a_p$ as well as the length. The untwisted valuation model supplies no preferred elliptic curve.
+
+\unit{Continuous space and discrete spectra}\label{nav13}
+A measurement may produce a discrete record for several reasons. Sampling a continuous signal gives the sequence $f(j\Delta t)$. Even at a fixed sample time the family $f_a(t)=a$ takes every real value as $a$ varies. Rounding to a step $\delta>0$ instead gives $\delta\lfloor f/\delta\rfloor$. This second operation restricts the displayed amplitudes. Neither operation specifies a Hamiltonian.
+
+\head{A spectrum fixed by boundary conditions}
+On $\mathcal H=L^2(0,L)$ take $D=-\dd^2/\dd x^2$ with domain $H^2(0,L)\cap H^1_0(0,L)$, the Dirichlet Laplacian. Its quadratic form is $\int_0^L |u'|^2\,\dd x$. Negative eigenvalues are excluded, and the only affine function vanishing at both endpoints is zero. For eigenvalue $k^2>0$, the boundary conditions require $\sin(kL)=0$, so
+\[
+ u_n(x)=\sqrt{2/L}\sin(n\pi x/L),\qquad
+ \lambda_n=(n\pi/L)^2,\qquad n=1,2,\ldots .
+\]
+The sine basis is complete by Fourier theory. The usual kinetic Hamiltonian $H_0=\hbar^2 D/(2m)$ therefore has energies $E_n=\hbar^2\pi^2n^2/(2mL^2)$ \cite{box}. Doubling the length divides every gap by four. That prediction follows from the operator and geometry, independently of any observer's sampling frequency.
+
+The ideal nonrelativistic Coulomb Hamiltonian for hydrogen offers a different case. It has discrete negative bound energies proportional to $-1/n^2$, accumulating at zero, and continuous spectrum on $[0,\infty)$ \cite{hydrogen}. A single mathematical theory allows both regimes.
+
+\head{Probability and subjective experience}
+For a self-adjoint observable $A$ with spectral measure $P_A$, a density operator $\rho$ assigns probability $\Tr(\rho P_A(B))$ to outcomes in a Borel set $B$. A finite display can group several of these outcomes together. Its resolution and the spectral type of $A$ are distinct features of this description.
+
+The proposed \emph{living simulation} means that a situated observer experiences a restricted representation of reality. This is compatible with the preceding distinctions. Establishing an external computational implementation or a universal time step would require further evidence.
+
+\head{A restriction on how discreteness can arise}
+A continuous function from a connected space into a discrete space must be constant, since its image is connected. Consequently a nonconstant digital record must break at least one assumption. Rounding introduces discontinuities. The Dirichlet spectrum instead results from selecting solutions of a boundary problem. The distinction prevents a naive reading in which an everywhere continuous observation of a connected state space automatically produces several isolated values.
+
+
+\detail{The operator domain and the role of the boundary}\label{nav13.1}
+A formal differential expression does not by itself specify an observable. In the interval model we use the usual $L^2$ inner product, conjugate-linear in its first argument. Orthogonality of the $u_n$ follows from the product-to-sum formula for sines. A vector orthogonal to all the $u_n$ has an odd extension to $(-L,L)$ with every Fourier coefficient zero, so it vanishes by Fourier completeness.
+
+\begin{lem}[Real diagonal operators]\label{lem:diag}
+Let $(u_n)$ be a complete orthonormal basis and let $d_n\in\RR$. The operator $A\sum c_nu_n=\sum d_nc_nu_n$ on its maximal domain $\sum |d_nc_n|^2<\infty$ in $\mathcal H$ is self-adjoint.
+\end{lem}
+\begin{proof}
+The domain contains all finite sums and is dense. The inner product identity follows by Cauchy--Schwarz and reality of $d_n$. If $v$ lies in the adjoint domain, there is $w$ with $\ip{Ax}{v}=\ip{x}{w}$ for every domain vector $x$. Setting $x=u_n$ gives $w_n=d_nv_n$. Thus $\sum|d_nv_n|^2<\infty$. Conversely every such $v$ gives the identity with $w=Av$, proving equality of the two domains.
+\end{proof}
+
+For $d_n=(n\pi/L)^2$, integration by parts twice with vanishing endpoint values gives the Fourier coefficients of $-u''$ as $d_nc_n$. Conversely the bound $\sum n^4|c_n|^2<\infty$ makes the sine partial sums Cauchy in $H^2$, by orthogonality of both sine and cosine systems after differentiation. Endpoint evaluation is continuous in $H^1$ on a bounded interval, so the limit vanishes at both ends. This identifies the maximal diagonal domain with the stated Dirichlet domain.
+
+For $d_n=\epsilon\log n$ the lemma proves self-adjointness on the larger logarithmic domain. In either case $\sum c_n\e^{-\ii td_n/\hbar}u_n$ defines a unitary group on all of $\mathcal H$. Strong continuity follows from dominated convergence applied to the squared norm of the difference, with summable majorant $4|c_n|^2$.
+
+\unit{A quantum model with an exact zeta trace}\label{nav14}
+\label{sec:log}
+The interval provides a controlled way of asking how far a quantum model can reproduce arithmetic. Keep the eigenfunctions of Section 13 and choose an energy scale $\epsilon>0$. Functional calculus gives a different Hamiltonian
+\begin{equation}
+ H_{\log}=\frac{\epsilon}{2}\log\!\left(\frac{L^2 D}{\pi^2}\right),
+ \qquad H_{\log}u_n=\epsilon\log n\,u_n .
+ \label{eq:ham}
+\end{equation}
+The logarithm acts on a dimensionless positive operator with minimum eigenvalue one. The domain consists of $\sum c_nu_n$ with $\sum |c_n|^2(\log n)^2<\infty$ in $\mathcal H$. This real diagonal operator on its maximal domain is self-adjoint. The choice of the logarithm is a modelling assumption. The usual particle Hamiltonian would give the square law of Section 13.
+
+\begin{prop}[Thermal trace and primitive energies]\label{prop:energy}
+For real inverse temperature $\beta=1/(k_{\rm B}T)$ with $\beta\epsilon>1$,
+\[
+ Z_{\rm th}(\beta)=\Tr(\e^{-\beta H_{\log}})=\zeta(\beta\epsilon).
+\]
+Among positive eigenvalues, those that cannot be written as sums of two positive eigenvalues are precisely $\epsilon\log p$ for primes $p$.
+\end{prop}
+\begin{proof}
+In the sine basis the trace is $\sum_{n\ge1}n^{-\beta\epsilon}$. For $\beta\epsilon\le1$ the series diverges. For $a,b\ge2$, the equality $\log n=\log a+\log b$ holds exactly when $n=ab$. Thus decomposability is equivalent to compositeness.
+\end{proof}
+
+The energy at $12$ is twice the energy at $2$ plus the energy at $3$. Unique factorisation identifies the basis labels with finite occupation vectors $(a_p)_p$ and gives total energy $\epsilon\sum_p a_p\log p$. This is the spectrum of the Riemann gas with zero ground energy \cite{julia,marcolli}. The equivalence here concerns the diagonal energy operator. Spatial observables need not be simple functions of those occupation counts.
+
+The construction obtains arithmetic labels from a continuous interval without listing primes. It relies on a specified spectral transformation and integer indexing. Thermal probabilities exist only in the convergence region. Analytic continuation to zeta zeros does not give an equilibrium state there.
+
+\head{What changes if the interval is enlarged?}
+With the normalisation in \eqref{eq:ham}, the factor $L^2$ exactly cancels the size dependence of the Dirichlet eigenvalues. This is a nontrivial physical choice. It predicts size-independent gaps for fixed $\epsilon$. In the ordinary well those gaps scale as $L^{-2}$. Both laws use the same eigenfunctions. A physical derivation must select an operator as well as a state space.
+
+
+\detail{The exact link between the two arithmetic models}\label{nav14.1}
+The orbit and quantum constructions can be connected without identifying real time with inverse temperature. For each orbit of the arithmetic model use a basis label $v$. Write $L_v$ for its dimensionless period. Let $\mathcal N$ be the set of finite occupation vectors of Section 5 and take the Hilbert space $\ell^2(\mathcal N)$ with basis $|\nu\rangle$. Define
+\[
+ K|\nu\rangle=\epsilon\left(\sum_v \nu_v L_v\right)|\nu\rangle
+\]
+on its maximal domain. This is the occupation basis of a bosonic Fock space with zero ground energy. Higher occupations cost exact multiples of the first cost. That linearity is an assumption about interactions.
+
+\begin{thm}[Unitary equivalence of energy operators]\label{th:unitary}
+For the arithmetic model of Section 9 there is a unitary $W:\ell^2(\mathcal N)\to L^2(0,L)$ with $WKW^{-1}=H_{\log}$, including equality of domains.
+\end{thm}
+\begin{proof}
+By Theorem \ref{th:arith}, $L_{v_p}=\log p$. Set $n(\nu)=\prod_p p^{\nu_{v_p}}$. This is a bijection from $\mathcal N$ to the positive integers by unique factorisation, including $n(\zero)=1$. Map $|\nu\rangle$ to $u_{n(\nu)}$. It takes one orthonormal basis bijectively to the other and extends by completion to a unitary. The diagonal entries agree because $\sum_v\nu_v L_v=\log n(\nu)$. The two weighted square-summability conditions agree term by term as well.
+\end{proof}
+
+For any admissible orbit multiset, the thermal trace of this auxiliary operator is $Z_{\Lcal}(\beta\epsilon)$ wherever the product converges. The proof is the expansion of $C$ in Section 5. Conversely Theorem \ref{th:full} says that equality of this thermal trace to the target for sufficiently large inverse temperatures determines the elementary costs if the unconstrained bosonic occupation rule is known in advance.
+
+$K$ is an extra operator built from the lengths. It is not the generator of $\Phi_t$. The latter has Fourier frequencies proportional to $1/L_v$. This distinction explains how two models can share an exact partition function while making different statements about physical time.
+
+\detail{Thermal probabilities and stability of the trace}\label{nav14.2}
+Write $s=\beta\epsilon>1$ and use the Gibbs probabilities $P_s(n)=n^{-s}/\zeta(s)$. To obtain the distribution of a finite set of occupations, fix a finite prime set $F$ and prescribe $a_p\ge0$ there. Every remaining integer is a product of primes outside $F$. Absolute convergence gives
+\[
+ \Pr_s(\nu_p=a_p,\ p\in F)
+ =\frac{\prod_{p\in F}p^{-sa_p}}{\zeta(s)}
+       \prod_{p\notin F}(1-p^{-s})^{-1}
+ =\prod_{p\in F}(1-p^{-s})p^{-sa_p}.
+\]
+This proves independence for every finite set of modes. Each has a geometric law on $\NN_0$, with mean $1/(p^s-1)$. The expected energy can be obtained in two ways,
+\[
+ \mathbb E_s[K]=\epsilon\sum_p\frac{\log p}{p^s-1}
+ =-\epsilon\frac{\zeta'(s)}{\zeta(s)},\qquad
+ \operatorname{Var}_s(K)=\epsilon^2(\log\zeta)''(s).
+\]
+The first identity uses nonnegative summation. The second follows by differentiating the normalised weights. Termwise differentiation is legitimate on $s\ge1+\delta$ because $(\log n)^2 n^{-1-\delta}$ is summable. At $s=1$ the partition sum diverges. No normalised Gibbs law with these weights exists there.
+
+\head{Perturbing a finite set of levels}
+For fixed $\beta>0$ with finite partition function, perturb any energy levels by $\Delta_n$ satisfying $|\Delta_n|\le d$. Termwise comparison gives
+\[
+ \e^{-\beta d}Z\le Z_{\rm pert}\le\e^{\beta d}Z .
+\]
+Yet an arbitrarily small perturbation of $E_4$ alone can destroy the exact relation $E_4=2E_2$. Small errors in a thermodynamic sum therefore need not preserve the algebraic decomposition of the energy levels.
+
+This also explains the limited force of numerical agreement with a zeta curve. The independent-mode assumption is what converts a partition function into elementary frequencies or energies. It needs its own justification in any application to matter.
+
+\unit{Why the quantum example fails the period test}\label{nav15}
+Take Schr\"odinger evolution $U(t)=\exp(-\ii H_{\log}t/\hbar)$ and identify states that differ by a global phase. A single eigenstate is stationary in the resulting projective space. For a superposition with two nonzero coefficients on $u_1,u_n$, return occurs exactly when the relative phase is one. Thus
+\begin{equation}
+ \omega_{n1}=\frac{\epsilon}{\hbar}\log n,\qquad
+ T_{n1}=\frac{2\pi\hbar}{\epsilon\log n},\qquad n\ge2.
+ \label{eq:period}
+\end{equation}
+Here the logarithm is proportional to angular frequency. Real-time period varies inversely with it.
+
+\begin{prop}[Failure of the full return spectrum]
+The set of primitive projective periods of this model violates the local finiteness condition of Section 4. Some states have no positive exact return time.
+\end{prop}
+\begin{proof}
+The distinct $T_{n1}$ tend to zero, whereas the smallest requested period is $\tau\log 2>0$. A state with nonzero coefficients on $u_1,u_2,u_3$ would require both $\epsilon t\log 2/\hbar$ and $\epsilon t\log 3/\hbar$ to be integer multiples of $2\pi$. A positive solution would imply $\log 2/\log 3\in\QQ$, contradicting Proposition \ref{prop:indep}.
+\end{proof}
+Selecting one family for each distinct period would still leave periods tending to zero. Restricting to a specially chosen subcollection would require new justification.
+
+\head{Two distinct empirical questions}
+Suppose the labels $2$ and $3$ could be assigned independently in a physical experiment. The period hypothesis would give $T_3/T_2=\log 3/\log 2\simeq1.58496$. The logarithmic Hamiltonian gives $T_{31}/T_{21}=\log 2/\log 3\simeq0.63093$. The ordinary interval Hamiltonian gives $T_{31}/T_{21}=(4-1)/(9-1)=0.375$. The quantities compared must be specified in advance, since recurrences of a flow and oscillations of a prepared superposition have different definitions.
+
+There is no conflict with Theorem \ref{thm:unique}. Its input is the Euler product over actual primitive periods. Here it is the sum of Boltzmann factors over energies that equals $\zeta$. Equality of the resulting analytic functions does not identify the operations used to construct them.
+
+\head{An observable that can distinguish the cases}
+Prepare $(u_1+u_n)/\sqrt 2$ and project back onto that initial state. Its return probability is
+\[
+ \left|\tfrac12(1+\e^{-\ii\omega_{n1}t})\right|^2
+ =\tfrac12(1+\cos(\omega_{n1}t)).
+\]
+Measuring energy alone would give constant probabilities for this isolated system. An experiment must retain sensitivity to the relative phase.
+
+
+\detail{A complete test for projective recurrence}\label{nav15.1}
+Write a normalised state as $\Psi=\sum_n c_nu_n$ and let $S=\{n:c_n\ne0\}$. Choose $m\in S$. Define the additive subgroup
+\[
+ G_S=\left\langle\log(n/m):n\in S\right\rangle_{\ZZ}\subset\RR .
+\]
+It is unchanged by the choice of $m$ since every difference of logarithms is the difference of two generators.
+
+\begin{prop}\label{prop:recur}
+A nonstationary state has a positive exact projective period if and only if $G_S$ is discrete. If $G_S=g\ZZ$ for $g>0$, the least such period is $2\pi\hbar/(\epsilon g)$.
+\end{prop}
+\begin{proof}
+At a projective return all nonzero coefficients acquire the same phase. Division by the phase of coefficient $m$ gives $\epsilon T\log(n/m)/\hbar\in 2\pi\ZZ$ for every $n\in S$. This is equivalent to $G_S\subset(2\pi\hbar/(\epsilon T))\ZZ$, so $G_S$ is discrete. A nonzero discrete subgroup has a smallest positive element by the argument of Lemma \ref{lem:period}. Conversely the condition for $G_S=g\ZZ$ is exactly $\epsilon Tg/\hbar\in2\pi\ZZ$, proving the asserted minimum.
+\end{proof}
+For finite $S$ this reduces to rational commensurability of the nonzero logarithmic differences. Indeed after choosing one such difference, multiply all rational ratios by a common denominator to place the generated subgroup inside a discrete lattice. If every coefficient is supported on one level, $G_S=\{0\}$ and the projective state is stationary.
+
+For $S=\{2,6,18\}$ the generators relative to $2$ are $0,\log3,2\log3$ and the state is periodic. Adding level $4$ introduces $\log2$ and destroys exact recurrence. The amplitude at $4$ can be arbitrarily small and nonzero. This is a discontinuity in the exact return criterion under changes of support. It does not imply an abrupt change in every finite-resolution experiment.
+
+\detail{Approximate recurrence is a weaker observation}\label{nav15.2}
+Even a state excluded by Proposition \ref{prop:recur} returns arbitrarily close in norm under the logarithmic Hamiltonian. We include the proof because a finite experimental tolerance can mask a failure of exact recurrence.
+
+\begin{prop}[Norm recurrence for pure point evolution]
+For a diagonal unitary group with real energies in a countable orthonormal basis, every unit vector has arbitrarily large times $t$ for which $\|U(t)\Psi-\Psi\|<\eta$, for any $\eta>0$.
+\end{prop}
+\begin{proof}
+Keep $N$ coefficients so that the norm of the discarded tail is less than $\eta/4$. Fix a time step $t_0>0$ and set $\alpha_n=t_0 E_n/(2\pi\hbar)$ for the retained levels. Divide the unit $N$-cube into $Q^N$ congruent subcubes. The $Q^N+1$ vectors of fractional parts of $j\alpha$ for $0\le j\le Q^N$ place two in one subcube. Subtraction gives an integer $1\le q\le Q^N$ with every $q\alpha_n$ within $1/Q$ of an integer.
+
+At $t=qt_0$ the norm change of the retained sum is bounded by $2\pi/Q$ since $|\e^{\ii x}-1|\le|x|$. Unitarity bounds the tail change by twice its norm. For large $Q$ the result is below $\eta$. If the integers $q$ so obtained stay bounded along an unbounded sequence of $Q$, a fixed one recurs infinitely often and gives exact alignment on the finite set. Its positive multiples are unbounded and the tail estimate still applies. Otherwise an unbounded sequence of suitable times already exists.
+\end{proof}
+
+For the state on $1,2,3$, the rational independence proved in Section 3 forbids an exact positive projective return. The proposition nevertheless guarantees arbitrarily accurate approximate returns. A measured peak consequently needs a time window, phase resolution and an explicit model for the accuracy of the state preparation. Without those specifications an observed recurrence cannot decide which of the two mathematical properties is present.
+
+\unit{Environmental records and quantum interference}\label{nav16}
+\label{sec:environment}
+Let $|0\rangle,|1\rangle$ denote orthogonal alternatives for a quantum system. Suppose a unitary interaction with its surroundings produces
+\[
+ |\Psi\rangle=a|0\rangle|E_0\rangle+b|1\rangle|E_1\rangle,\qquad
+ |a|^2+|b|^2=1,
+\]
+where the environment states have norm one. If only the system is observed, taking the partial trace over the environment gives
+\begin{equation}
+ \rho_S=\begin{pmatrix}|a|^2&ab^*\eta\\a^*b\eta^*&|b|^2\end{pmatrix},
+ \qquad \eta=\langle E_1|E_0\rangle .
+\end{equation}
+For $|+_\theta\rangle=(|0\rangle+\e^{\ii\theta}|1\rangle)/\sqrt 2$, direct multiplication gives
+\[
+ P_\theta=\langle+_\theta|\rho_S|+_\theta\rangle
+ =\tfrac12+\Re(\e^{\ii\theta}ab^*\eta).
+\]
+Varying $\theta$, the fringe visibility $(P_{\max}-P_{\min})/(P_{\max}+P_{\min})$ equals $2|ab\eta|$. With equal amplitudes the visibility is the magnitude of the environment overlap.
+
+\head{A quantitative model of collisions}
+For independent fresh environment systems with common real overlap $r\in[0,1]$, $N$ interactions multiply the coherence by $r^N$. If $N$ has Poisson mean $\lambda t$, averaging gives
+\[
+ \sum_{j\ge0}\e^{-\lambda t}\frac{(\lambda t)^j}{j!}r^j
+ =\e^{-\lambda t(1-r)}.
+\]
+This idealisation predicts reduced visibility as the collision rate grows. Hornberger and colleagues observed suppression of interference of fullerene molecules with increasing gas pressure \cite{horn}. Their detailed experiment involves scattering and apparatus geometry. The expression above illustrates the mechanism and supplies no fitted estimate for that apparatus.
+
+Orthogonal environmental records give $\eta=0$. The alternatives then cease to interfere in the reduced observations considered here, even if no person examines the record. The joint state can remain pure. The derivation accounts for this change in accessible interference. It leaves open the interpretation of a single experienced outcome \cite{deco}. Any claim that awareness alters the probabilities requires an additional law and an experimental contrast.
+
+
+\detail{Decoherence, measurement and the information retained}\label{nav16.1}
+For a finite collection of alternatives let $|\Psi\rangle=\sum_j c_j|j\rangle|E_j\rangle$ with orthonormal system vectors and normalised environment vectors. Expanding the rank-one operator gives
+\[
+ |\Psi\rangle\langle\Psi|
+ =\sum_{j,k}c_j\overline{c_k}|j\rangle\langle k|
+          \otimes |E_j\rangle\langle E_k|.
+\]
+The trace of the last factor is $\langle E_k|E_j\rangle$. Hence the reduced matrix is the entrywise product of the pure system matrix with the overlap matrix. For every system effect $0\le A\le I$,
+\[
+ \Tr(\rho_S A)=\langle\Psi|(A\otimes I)|\Psi\rangle.
+\]
+This follows by substitution. If the environmental vectors are mutually orthogonal, all off-diagonal terms vanish. System measurements alone then give the same probabilities as an ensemble of the alternatives with probabilities $|c_j|^2$.
+
+\head{A direct check of the distinction}
+Take two equal real coefficients and orthogonal environment records. Define $|a\rangle=|0\rangle|E_0\rangle$ and $|b\rangle=|1\rangle|E_1\rangle$. The joint observable $J=|a\rangle\langle b|+|b\rangle\langle a|$ has expectation one in $(|a\rangle+|b\rangle)/\sqrt2$. It has expectation zero in the mixture $(|a\rangle\langle a|+|b\rangle\langle b|)/2$. Their reduced system matrices are identical. The missing distinction is present in correlations outside the restricted set of measurements.
+
+For two equal input amplitudes with environmental overlap $\eta$, the reduced eigenvalues are $(1\pm|\eta|)/2$, obtained by solving the characteristic quadratic. Purity is $(1+|\eta|^2)/2$. Thus the same overlap controlling fringe visibility controls reduced purity in this model.
+
+The calculation neither supplies a law of experienced outcomes nor takes awareness as a necessary condition for environmental coupling. Any proposal for a distinct effect of awareness must specify a change to the state, effect or dynamics and identify measurements whose probabilities change.
+
+\unit{Propagation in an expanding spacetime}\label{nav17}
+Use a spatially flat Friedmann--Lema\^{\i}tre--Robertson--Walker geometry with dimensionless scale factor $a(t)>0$ and radial comoving coordinate $\chi$ of length dimension. Cosmic time is proper time for the comoving observers. In spherical coordinates,
+\begin{equation}
+ \dd s^2=-c^2\dd t^2+a(t)^2(\dd\chi^2+\chi^2\dd\Omega^2).
+\end{equation}
+On a slice of constant cosmic time the radial proper distance from the origin is $D=a(t)\chi$. Along an inward radial light ray the null condition gives $a\dot\chi=-c$. Differentiating yields \cite{davis,tong}
+\begin{equation}
+ \dot D=\dot a\chi+a\dot\chi=H(t)D-c,\qquad H=\dot a/a .
+ \label{eq:HD}
+\end{equation}
+Both terms have units of speed. Even when $HD>c$, each local comoving observer measures the ray moving inward at $c$. The derivative $\dot D$ compares distances on different cosmic slices. It is not the speed in a local inertial laboratory.
+
+\head{What sets the expansion rate?}
+For a flat universe with mass-equivalent density $\rho$, pressure $P$ and a separately specified cosmological constant $\Lambda_{\rm cos}$, the equations are \cite{weinberg,tong}
+\[
+ H^2=\frac{8\pi G}{3}\rho+\frac{\Lambda_{\rm cos}c^2}{3},
+ \qquad
+ \dot\rho+3H(\rho+P/c^2)=0.
+\]
+For pressureless matter and $\Lambda_{\rm cos}=0$, $\rho a^3$ is constant, so on the expanding branch $\dot a\propto a^{-1/2}$. Integration gives $a\propto(t-t_B)^{2/3}$ with time origin $t_B$. For $\rho=0$ and positive $\Lambda_{\rm cos}$, $H$ is constant on that branch and $a(t)=a_0\e^{H(t-t_0)}$.
+
+In general $a(t)/a_0=\exp(\int_{t_0}^t H(u)\,\dd u)$. The dimensionless number $\e$ specifies a convenient base for expressing growth. A rate requires units of inverse time. Constant fractional growth is a special assumption, and an increasing size alone implies neither exponential growth nor an increasing number of accessible states. The reach of a signal requires a separate calculation.
+
+\head{Separating two possible changes}
+For a general radial trajectory with local peculiar velocity $v=a\dot\chi$, the same differentiation gives $\dot D=HD+v$. A comoving galaxy has $v=0$ even though its proper distance can change. A photon has $|v|=c$ even when its proper distance is momentarily stationary. A local measurement of light speed and a comparison of separations on cosmic slices answer different operational questions.
+
+For $H>0$, the time scale $H^{-1}$ and length scale $c/H$ can be obtained by dimensional analysis. Deciding if either one bounds the future requires the complete future behaviour of $a(t)$.
+
+
+\detail{Derivation of the expansion equations}\label{nav17.1}
+To locate the physical assumptions, take the Einstein equation as input \cite{einstein}. In this subsection use $c=1$, write $\Lambda_c$ for the cosmological constant and let $\rho$ be energy density. With flat spatial coordinates $g_{00}=-1$, $g_{ij}=a^2\delta_{ij}$, the only nonzero connection coefficients are
+\[
+ \Gamma^0_{ij}=a\dot a\delta_{ij},\qquad
+ \Gamma^i_{0j}=\Gamma^i_{j0}=H\delta^i_j.
+\]
+These follow immediately from the metric formula for the Levi-Civita connection since the sole nonvanishing derivatives are $\partial_0g_{ij}=2a\dot a\delta_{ij}$. Use the convention
+\[
+ R_{\mu\nu}=\partial_\alpha\Gamma^\alpha_{\mu\nu}
+ -\partial_\nu\Gamma^\alpha_{\mu\alpha}
+ +\Gamma^\alpha_{\alpha\beta}\Gamma^\beta_{\mu\nu}
+ -\Gamma^\alpha_{\nu\beta}\Gamma^\beta_{\mu\alpha}.
+\]
+The $00$ terms give $-3\dot H-3H^2$. For $ij$ the four contributions are $\partial_t(a\dot a),0,3\dot a^2,-2\dot a^2$, each multiplying $\delta_{ij}$. Hence
+\[
+ R_{00}=-3\ddot a/a,\quad R_{ij}=(a\ddot a+2\dot a^2)\delta_{ij},
+ \quad R=6(\ddot a/a+H^2).
+\]
+With $T_{00}=\rho$, $T_{ij}=P g_{ij}$, the equation $R_{\mu\nu}-Rg_{\mu\nu}/2+\Lambda_cg_{\mu\nu}=8\pi G T_{\mu\nu}$ gives
+\[
+ 3H^2=8\pi G\rho+\Lambda_c,\qquad
+ 2\dot H+3H^2=-8\pi G P+\Lambda_c .
+\]
+Subtracting gives $\dot H=-4\pi G(\rho+P)$. Differentiating the first and substituting this expression gives $\dot\rho=-3H(\rho+P)$ without dividing by $H$. Restoring units and using mass-equivalent density gives the equations of Section 17.
+
+The null-speed calculation uses only the metric. The two explicit scale factors use the field equation and particular matter contents. This separates a kinematic constraint from a dynamical prediction.
+
+\unit{Expansion and the set of reachable events}\label{nav18}
+\label{sec:horizon}
+For an outgoing radial signal emitted at $t_e$, the greatest comoving distance traversable by time $t_f$ is
+\begin{equation}
+ \Delta\chi(t_e,t_f)=\int_{t_e}^{t_f}\frac{c}{a(u)}\,\dd u .
+\end{equation}
+The upper limit follows by integrating the radial null speed. If the spacetime continues indefinitely and the integral to infinity is finite, it gives an event horizon. A receiver at fixed comoving distance $\chi_*$ can receive the message at a finite future time exactly when $\chi_*<\Delta\chi(t_e,\infty)$, for $\chi_*>0$ \cite{davis}.
+
+\head{An explicit calculation}
+Take $a(t)=\e^{Ht}$ for $t\ge0$ with constant $H>0$. Then
+\[
+ \Delta\chi(t_e,\infty)=\frac{c}{H}\e^{-Ht_e},
+ \qquad D_{\rm hor}(t_e)=a(t_e)\Delta\chi(t_e,\infty)=\frac cH.
+\]
+For a receiver at $\chi_*=3c/(4H)$, emission at $t_e=0$ gives $1-\e^{-Ht_f}=3/4$, hence $t_f=\log 4/H$. Waiting until $t_e=\log 2/H$ gives only $c/(2H)$ of remaining comoving range. The latest possible emission has supremum $\log(4/3)/H$, which is not attained at finite arrival time.
+
+\head{A contrasting expansion law}
+For $a(t)=(t/t_0)^\alpha$, $t>0$ and $\alpha>0$, the integral to infinity converges exactly when $\alpha>1$. In that case $D_{\rm hor}=ct/(\alpha-1)$, while the distance $c/H=ct/\alpha$ at which \eqref{eq:HD} vanishes is smaller. In the dust model $\alpha=2/3$ there is no finite future event horizon even though $c/H$ is finite at each positive time. The Hubble distance therefore cannot generally be used as a causal boundary.
+
+In the exponential model, delaying emission reduces the set of comoving receivers a signal can reach, even though its local speed remains $c$. The calculation concerns causal access to physical events. It gives no count of moral choices, quantum alternatives or dimensions of consciousness.
+
+\panel{.84}{figures/reach.pdf}
+{\small For the exponential solution, time is measured in intervals $\log 2/H$ and comoving range in units $c/H$. The intersection occurs at $\log(4/3)/\log 2\approx0.415$.}
+
+
+\detail{Reachability, horizons and an inference limit}\label{nav18.1}
+For a future-directed causal path between fixed comoving spatial positions in the flat model, $|\dd\mathbf x/\dd t|\le c/a(t)$ by the metric. The Euclidean triangle inequality bounds the displacement by the integral of this speed. Conversely, if the position separation is smaller than the available integral, a radial trajectory with a constant fraction of this speed reaches the position by the deadline. Equality is realised by the radial light ray. Thus the integral gives both necessity and sufficiency under the stated idealisations.
+
+\head{Evolution of the horizon}
+Assume the future integral converges and $a$ is positive and continuously differentiable. Write $r(t)=\int_t^\infty c/a(u)\,\dd u$. Then
+\[
+ \dot r=-c/a(t)<0,\qquad
+ \frac{\dd}{\dd t}[a(t)r(t)]=H(t)a(t)r(t)-c.
+\]
+The remaining comoving range decreases regardless of the sign of $H$ whenever the integral exists. The proper horizon can increase, remain constant or decrease. For $a=(t/t_0)^\alpha$ with $\alpha>1$ it increases linearly. For exponential expansion it stays fixed. As an example of decrease, $a(t)=\exp(t^2/t_0^2)$ at $t>0$ satisfies $a(t+v)>a(t)\exp(H(t)v)$ for $v>0$. Integration gives $a(t)r(t)<c/H(t)$, hence a negative derivative.
+
+\head{Why a present measurement is insufficient}
+Two scale factors can share the entire measured past and predict different causal futures. Take $a(t)=1$ up to $t=0$. Continue with $a_1(t)=1$ or with $a_2(t)=1+(t/t_0)^4$ for $t>0$. The glued functions agree through the third derivative at the junction. The first future integral diverges. The second converges by comparison with $t^{-4}$ at large $t$.
+
+This example concerns metric kinematics. It does not assert that both futures solve the same field equations with identical matter and initial data. It shows precisely what must be added to an expansion measurement before one can infer a permanent loss of causal access.
+
+\unit{Physical time, memory and reconstruction}\label{nav19}
+In relativity a causal order specifies which pairs of events can be joined by future-directed causal curves. We assume a spacetime without closed causal curves. Along a timelike path, with signature $(-,+,+,+)$, elapsed proper time is
+\[
+ \Delta\tau=\frac1c\int_{\lambda_1}^{\lambda_2}
+ \sqrt{-g_{\mu\nu}\frac{\dd x^\mu}{\dd\lambda}
+                    \frac{\dd x^\nu}{\dd\lambda}}\,\dd\lambda.
+\]
+Ordering the events does not determine their durations. In particular replacing the metric by $g'=\Omega^2g$ for a smooth positive function leaves causal cones unchanged while multiplying each infinitesimal proper duration by $\Omega$.
+
+Planck length and time satisfy $\ell_{\rm P}=\sqrt{\hbar G/c^3}$ and $t_{\rm P}=\sqrt{\hbar G/c^5}$ \cite{nist}. Their ratio is $c$ identically. This algebra supplies no independent evidence that consciousness samples the world at a Planck frequency.
+
+\head{Why records concern the past}
+The thermodynamic arrow concerns typical entropy behaviour given macroscopic conditions. One influential account assumes an unusually low-entropy early macrostate \cite{time}. In Boltzmann's description $S_B=k_{\rm B}\log W$, with $W$ the multiplicity of a macrostate in a discrete model. Low entropy relative to equilibrium does not entail a unique microstate. Explaining why particular memory devices carry usable information about earlier events requires their dynamics and preparation \cite{wolpert}.
+
+\head{A limit on reconstructing a history}
+Let $\mathcal H_N$ be a finite set of admissible past histories and let a memory have $b$ bits. If $|\mathcal H_N|>2^b$, two histories produce the same record. Proposition \ref{prop:record} then excludes exact recovery of the entire history. It still permits recovery of a property constant on each fibre, such as whether a specified event occurred if the device retains that fact.
+
+The Laniakean claim about experienced time is that retained information links successive experiences into a personal history. This is compatible with many distinct physical models of memory. A stronger claim fixing the duration of each subjective episode would require a psychophysical measurement rule. A physical clock or a bit count alone provides no such rule.
+
+\head{What the seed would have to specify}
+Even a deterministic law with a continuous initial condition can require unlimited information for an exact trajectory. If an initial coordinate ranges over an interval, finite strings can name at most countably many such values in any fixed decoding scheme. A finite seed for a particular exact history therefore restricts either its admissible initial data or the precision of reconstruction.
+
+
+\detail{A finite model of time defined by correlations}\label{nav19.1}
+The claim that evolution can be encoded in a single state has a mathematically precise illustration. We use a finite history state, related to discrete quantum clock constructions \cite{history}. It addresses how temporal order can be represented once a clock and update are specified.
+
+Let the clock Hilbert space have an orthonormal basis $|0\rangle,\ldots,|N-1\rangle$, and let $V$ be a unitary on a system Hilbert space. For a normalised $\psi$ define
+\[
+ |\Psi\rangle=\frac{1}{\sqrt N}
+       \sum_{j=0}^{N-1}|j\rangle\otimes V^j|\psi\rangle.
+\]
+The norm is one by orthogonality of the clock states. Projection onto a clock reading $j$ gives probability $1/N$ and conditional system state $V^j|\psi\rangle$. For any effect $E$ the joint probability is
+\[
+ P(j,E)=N^{-1}\langle\psi|(V^*)^jEV^j|\psi\rangle.
+\]
+These expressions reproduce the observations of a system evolving in steps indexed by clock readings.
+
+\head{A stationary constraint}
+Let $S|j\rangle=|j+1\bmod N\rangle$. If $V^N\psi=\psi$ then $(S\otimes V)|\Psi\rangle=|\Psi\rangle$ by reindexing, including the last term. Conversely, writing a fixed vector as $\sum_j|j\rangle\otimes\psi_j$ forces $\psi_{j+1}=V\psi_j$ and $\psi_0=V^N\psi_0$. For nonperiodic data the last constraint fails. A finite open record can still represent the sequence but loses this cyclic invariance.
+
+\head{What is supplied in advance}
+The choice of basis, the shift and its orientation have already encoded an order. Reversing the order and replacing the update by its inverse describes the sequence in reverse. No duration in seconds has been derived, and no specification of the entropy of the clock or of the accuracy of memory has been supplied. A theory of experienced temporal direction must explain more than the existence of these conditional states.
+
+This model is logically independent of the valuation flow. Identifying the clock step with an elementary period would face the finite-rank obstruction if all arithmetic returns had to be exact multiples of that single step.
+
+\unit{Memory, moral choice and consciousness}\label{nav20}
+Write $x_j$ for an agent's immediate circumstances, $m_j$ for memory, $u_j$ for the selected action and $\xi_j$ for external inputs. In a deterministic model,
+\begin{align}
+ u_j&=A(x_j,m_j),\nonumber\\
+ x_{j+1}&=F(x_j,u_j,\xi_j),&
+ m_{j+1}&=G(m_j,x_j,u_j,x_{j+1}).
+ \label{eq:agent}
+\end{align}
+The index orders decisions whose time intervals may differ. If all initial data, functions and external inputs are known, induction determines the history. Knowledge of the chosen actions alone generally does not determine the inputs.
+
+\head{When memory changes what an agent can achieve}
+Suppose one of two actions is correct, determined by a fair hidden bit $b$. At decision time the immediate record is the same in both cases. An earlier observation revealed $b$. Any policy using only the immediate record, with randomisation independent of $b$, succeeds with probability $1/2$. A stored bit $m$ with error probability $\delta<1/2$ yields success $1-\delta$ under $u=m$. The gain is $1/2-\delta$. This gives an operational meaning to the value of remembered information. It entails no particular account of free will.
+
+\head{The additional commitments}
+The hypothesis calls a decision \emph{sacred} when an agent deliberately evaluates moral consequences in light of remembered commitments. The word \emph{spirit} denotes the underlying capacity for awareness and agency expressed in an individual. The \emph{soul} is the continuity of that individual's experience, memory and moral identity. In the theological interpretation the Creator is the one reality whose awareness finds expression in many subjects. These definitions retain a distinction between personal histories and the proposed common source of awareness.
+
+A stronger interpretation assigns experience to alternative continuations of one past. A full tree of $n$ binary choices contains $2^n$ possible sequences, and $n$ bits suffice to label one. Counting them supplies neither an actuality rule nor probabilities. Everettian interpretations discuss quantum alternatives \cite{everett}. Moral significance is no branching condition in equation \eqref{eq:agent} or in the decoherence calculation.
+
+On the proposed ethical reading, responsibility concerns the consequences of the action in the continuation where it occurs. A different choice in another continuation does not repair a harm here. That judgement is a normative premise.
+
+
+\detail{Which memory is sufficient for a decision?}\label{nav20.1}
+Let $h$ be an admissible past, $R(h)$ its retained record and $A(h)$ the action a fully informed policy would select. Proposition \ref{prop:record} says precisely when some policy based on memory alone reproduces $A$. The partition by actions may be much coarser than the partition by detailed histories. A system can therefore lose nearly all historical detail yet retain all information needed for a particular decision.
+
+\begin{prop}[Optimal binary decision from a record]
+Let a hidden alternative $b$ take values zero and one with equal probabilities. For a countable record alphabet let $p_i(r)=\Pr(R=r\mid b=i)$. Under a unit penalty for an incorrect decision, the best possible success probability is
+\[
+ P_{\rm best}=\frac{1+\operatorname{TV}(p_0,p_1)}{2},
+ \qquad \operatorname{TV}(p_0,p_1)=\tfrac12\sum_r|p_0(r)-p_1(r)|.
+\]
+\end{prop}
+\begin{proof}
+Decide separately at each $r$ by choosing the larger of $p_0(r)$ and $p_1(r)$. A randomised decision is a convex combination and cannot do better. Sum $\frac12\max(p_0(r),p_1(r))$ and use $\max(a,b)=(a+b+|a-b|)/2$.
+\end{proof}
+If a memory is further compressed by a stochastic map $K(y\mid r)$ whose columns sum to one, then
+\[
+ \sum_y\left|\sum_rK(y\mid r)(p_0(r)-p_1(r))\right|
+ \le\sum_r|p_0(r)-p_1(r)|.
+\]
+The best success probability cannot increase. For a symmetric bit error rate $\delta\le1/2$ the variation is $1-2\delta$, giving $1-\delta$ as in Section 20.
+
+This is a theorem about information for a specified loss function. Replacing the unit penalty by one that gives greater cost to harming another person can change the optimal decision even if the records are identical. The choice of what counts as harm or obligation requires a value judgement. Neither the physical memory capacity nor arithmetic determines the loss function.
+
+\detail{What observations could establish about consciousness}\label{nav20.2}
+A proposal concerning a common source of awareness may be intended as a metaphysical interpretation, or it may assign a causal role to awareness over and above a given physical model. These have different empirical implications.
+
+\begin{prop}[Observational equivalence]
+Suppose two accounts $D_1,D_2$ give the same conditional law for every next observed result, given each possible past record and each allowed experimental intervention. Then no finite adaptive protocol using those records can distinguish the accounts with greater than one-half average success under equal prior probabilities.
+\end{prop}
+\begin{proof}
+For a discrete protocol, write $h_j$ for the recorded history through stage $j$. A protocol chooses the next setting from a common conditional distribution $\pi_j(e\mid h_j)$. Under either account the probability of a given transcript is the product of the successive setting probabilities and the conditional outcome probabilities. Each factor is equal by assumption, so the joint laws agree. For general measurable outcomes the same induction integrates the common conditional probability kernels. Any stopping rule bounded by the finite horizon is a function of the transcript and preserves equality of the laws. The optimal binary decision formula, or direct averaging, gives success $1/2$.
+\end{proof}
+
+A person may assign different meanings to two accounts having identical predictions. The result says only what can be inferred from the specified protocols. It does not establish that either account is true or that future theories must remain observationally equivalent.
+
+\head{A requirement for the stronger physical claim}
+One would need a setting, state preparation and measured outcome for which the two conditional laws differ. It would also be necessary to account for correlations of attention with environmental disturbance, information access and behaviour. The reduced-state calculation in Section 16 and the memory model above already produce changes through conventional physical interactions.
+
+The concepts of spirit, soul and responsibility introduced in Section 20 give the hypothesis its interpretation of personal identity. The common source of experience is a premise of that interpretation. The trace theorem contains no variable denoting awareness and cannot entail a conclusion about it.
+
+\unit{Tests and outstanding questions}\label{nav21}
+\head{Mathematical review}
+First specify the flow, the objects counted and their multiplicities. Prove that the primitive periods are locally finite and that the product converges for sufficiently large real arguments. Check Proposition \ref{prop:rank} before fitting data. A surviving system must establish the product identity, or prove a bijection of the primitive objects with primes preserving the lengths. An asymptotic count is only a necessary condition.
+
+A proposed reconstruction of all of reality faces an extra ambiguity. Any finite list of matching lengths can be extended by one erroneous length beyond the observational window. At real $s>0$ an extra length $L$ changes the logarithm by
+\[
+ 0<-\log(1-\e^{-sL})\le\frac{\e^{-sL}}{1-\e^{-sL}},
+\]
+using the positive series. A discrepancy can be made smaller than any fixed measurement tolerance on $s\ge s_0>0$. Exact uniqueness in Theorem \ref{thm:unique} therefore coexists with severe limitations on inference from finite precision.
+
+\head{Physical review}
+A candidate should specify which observable reveals the returns and how its labels are assigned before the data are seen. If a scale is fixed by a measured $T_2$, then $\widehat T_p=T_2\log p/\log 2$ predicts every remaining assigned period. For absolute measurement error bounds $d_p,d_2$, the exact law implies
+\[
+ |T_p^{\rm obs}-T_2^{\rm obs}\log p/\log 2|\le d_p+d_2\log p/\log 2 .
+\]
+The inequality follows from the triangle inequality. A reliable violation excludes that identification. Missed modes, finite observation time and systematic drift must be analysed in the experimental design. Matching several ratios cannot certify the all-prime identity.
+
+
+\head{A finite test with a shared scale}
+Consider a hypothetical pair of period measurements in seconds, $10.00\pm0.02$ and $15.80\pm0.02$. Interpret the errors as hard bounds. The residual is about $0.0496$ seconds and the worst-case bound is about $0.0517$ seconds. The pair alone is consistent with a common scale. A third measurement can still rule it out. The next result gives the joint test for any number of observations.
+
+\detail{A simultaneous test for all observed modes}\label{nav21.1}
+Assume the labels $p_i$ are fixed independently of the measured times. Write $y_i$ for the reported periods and $d_i\ge0$ for absolute error bounds. Let $x_i=\log p_i$.
+
+\begin{criterion}[Common scale]\label{test:scale}
+An exact law $T_i=\tau x_i$ with $\tau>0$ can account for all the measurements within the stated bounds if and only if
+\[
+ (0,\infty)\ \cap\ \bigcap_i
+ \left[\frac{y_i-d_i}{x_i},\,\frac{y_i+d_i}{x_i}\right]\ne\varnothing .
+\]
+\end{criterion}
+\begin{proof}
+Each measured time requires $y_i-d_i\le\tau x_i\le y_i+d_i$. Divide by the positive $x_i$ and impose all constraints on the same $\tau$. Conversely any element of the intersection determines admissible true times simultaneously.
+\end{proof}
+
+\head{Worked example}
+For the pair in Section 21 the ranges for $\tau$ in seconds are approximately $[14.3981,14.4558]$ and $[14.3636,14.4000]$. The joint interval is narrow. Add the observation $y_5=23.22$ seconds with $d_5=0.02$ seconds. Its lower bound $23.20/\log5$ exceeds the upper bound $15.82/\log3$ for the second observation. The three cannot come from one common scale, even though the third is close to the prediction from the central value at two.
+
+The data are illustrative. This criterion presumes that clock drift, missed returns, incorrect labelling and environmental shifts have already been included in the error model. Statistical confidence intervals have a different interpretation from deterministic error bounds. A fit that searches over many possible prime assignments would need to include that selection in its assessment of chance agreement.
+
+\head{An additional diagnostic}
+If primes are labelled in increasing order, $\tau\log(p_{i+1}/p_i)$ is the gap between neighbouring predicted periods. No detector with a fixed positive error tolerance can distinguish all neighbouring prime lengths by location alone. An explicit proof follows on the next page.
+
+\detail{Finite resolution and non-uniqueness of tails}\label{nav21.2}
+Let $N(T)=\pi(\e^T)$ for the target in normalised time. With $N(T)\ge2$, at least one consecutive gap among the lengths through $T$ is at most
+\[
+ \frac{T-\log 2}{N(T)-1}.
+\]
+This follows by summing the gaps. The prime number theorem makes the upper bound asymptotic to $T^2\e^{-T}$. Thus the infimum of positive gaps is zero. The conclusion concerns fixed absolute resolution. It supplies no impossibility result for exact symbolic measurements or for instruments whose resolution improves with $T$.
+
+\head{Uniformly small changes to a whole transform}
+For real $s\ge s_0>1$, compare the arithmetic model with the model obtained by deleting all primitive lengths greater than $R$, where $R\ge\log 2$. Write $B=\lfloor\e^R\rfloor$. The omitted logarithmic sum satisfies
+\[
+ 0\le\log\zeta(s)-\log Z_{\le R}(s)
+ \le\frac{\sum_{n>B}n^{-s_0}}{1-2^{-s_0}}
+ \le\frac{B^{1-s_0}}{(s_0-1)(1-2^{-s_0})}.
+\]
+The first inequality bounds each repeat series by a geometric series, the second uses a decreasing integral. The same upper bound controls the absolute difference of the specified logarithms for complex $s$ with $\Re s\ge s_0$. For instance at $s_0=2$ and $B=1000$ the bound is $1/750$.
+
+The truncated model has only finitely many primitive orbits and fails the exact claim. Nevertheless the logarithm of its product can approximate the correct one uniformly throughout any such right half-plane to any prescribed absolute tolerance. This is compatible with Theorem \ref{th:full}, whose hypothesis is exact equality.
+
+\head{A discipline for evaluating future proposals}
+Specify the unmodified evolution law, prove how observations identify states, derive the counting weights and state the error mechanism. Then test withheld labels and any predicted absences. The existence of a short formula or a visibly similar distribution cannot settle an identity of all periods. A sound proof must control the infinite tail structurally.
+
+\detail{Conclusions and outstanding proof obligations}\label{nav21.3}
+\head{What is proved}
+The construction in Section 9 starts from a rational field with all its normalised non-Archimedean absolute values. It produces one primitive return per ordinary prime. The least positive return time is the logarithm of the size of a residue field. An orbit-invariant measurement of that time, followed by exponentiation, recovers the prime. The normalisation enters through a finite additive index. This is a precise sense in which a prime can arise as a value retained from a more detailed continuous dynamics.
+
+We also obtain a converse. Within the positive orbit-product convention, the full set of periods and multiplicities is fixed by exact transform data of the specified kind. A smooth trace identity then expresses weighted returns by an absolutely convergent sum over zeros and elementary terms. The arithmetic construction and the inverse theorem stand independently of that later analytic calculation.
+
+\head{What the counterexamples establish}
+A compact connected extension leaves the primitive spectrum unchanged. Reversing the choice of orientation can change the multiplicities. An energy model realises the exact same zeta function without the requested return times. Approximate returns can be arbitrarily accurate in the absence of any exact period. It follows that the observable, counting convention and admissible class of systems are necessary parts of a claim about physical origins.
+
+\head{What remains to be proved}
+The physical version would require an independent reason to select the state space, the single normalisation and a measurable coupling. The cosmological examples show how the accessible region of an observer can change. The quantum examples show how boundary conditions and restricted records affect measurable distinctions. The memory example quantifies a benefit of information. None presently derives the prime spectrum from those mechanisms.
+
+The Laniakean ontology further proposes that consciousness is fundamental and that individual subjects participate in one underlying reality. A physical test of that proposal requires a difference in observable probabilities from other accounts. Its philosophical content may be considered on other grounds. The proof ends at the mathematical realisation and the conditional model predictions stated here.
+
+\appendix
+\unit{Reproducible calculations}\label{navA}
+Each calculation below can be reproduced from the definitions in the text. The first compares two finite approximations to the same infinite sum. The remaining checks use exact arithmetic. All values are calculated from the stated models, with no fit to observational data.
+
+\head{Truncation of the zeta identities}
+At $s=2$ let $S_B=\sum_{n=1}^B n^{-2}$ and $P_B=\prod_{p\le B}(1-p^{-2})^{-1}$. The interval model with the first $B$ energy levels retained gives $S_B$ when $\beta\epsilon=2$. Retaining all occupations of the prime modes through $B$ gives $P_B$. Since the latter includes every integer through $B$ and additional integers, $S_B<P_B<\zeta(2)$ for $B\ge2$.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$B$ & $S_B$ & $P_B$ & $\pi^2/6-S_B$\\\midrule
+10 & 1.549767731 & 1.595052083 & 0.095166336\\
+100 & 1.634983900 & 1.641945197 & 0.009950167\\
+1000 & 1.643934567 & 1.644725190 & 0.000999500\\
+\bottomrule
+\end{tabular}
+\end{center}
+By integrating $x^{-2}$ on either side of the decreasing sum, $1/(B+1)<\zeta(2)-S_B<1/B$. Thus the two truncations provide different approximations even though the infinite limits coincide.
+
+\head{Exact checks}
+\begin{enumerate}
+\item Generate rational masses $1/k$ at $n=p^k\le100$. In ascending order remove the predicted repetitions of each primitive mass. The surviving unit masses occur exactly at the primes through 100. This checks the implementation of \eqref{eq:invert} using known inputs.
+\item Enumerate binary words through length ten and group those of full least period by cyclic shift. The counts are $2,1,2,3,6,9,18,30,56,99$. The finite-field divisor recurrence gives the same list.
+\item Count solutions $(x,y)$ modulo each odd prime through 97 by direct enumeration. Separately expand the product for $f$ in Section 11, discarding degrees above 97 after each multiplication. All 24 coefficients at these primes agree with $p+1-N_p$.
+\end{enumerate}
+These finite checks can reveal errors in a calculation. Agreement through a given bound leaves open the behaviour beyond that bound and the existence of a system with the full set of proposed periods.
+
+\detail{Independent checks of the return measure}\label{navA.1}
+\head{Exact divisor identity}
+For a positive integer $n=\prod_p p^{a_p}$,
+\[
+ \sum_{d\mid n}\Lambda(d)=\sum_{p\mid n}a_p\log p=\log n.
+\]
+Indeed the nonzero terms come from $p,p^2,\ldots,p^{a_p}$ for each $p\mid n$. Exponentiation yields an entirely rational check of the masses. Set $D_1=1$ and recursively compute $D_n=n/\prod_{d\mid n,\ d<n}D_d$. Induction gives $D_n=\exp\Lambda(n)$, so through $12$ the values are
+\[
+ 1,\ 2,\ 3,\ 2,\ 5,\ 1,\ 7,\ 2,\ 3,\ 1,\ 11,\ 1 .
+\]
+The prime powers $4,8,9$ return the underlying primes. The numbers $6,10,12$ give one because their logarithmic derivative masses vanish.
+
+\head{A direct Fourier check}
+Fix one component length $L$. Take $f(t)=(1-2|t/L-1|)_+$, where the positive part is $\max(0,\cdot)$. The only positive multiple of $L$ inside the support is $L$, with value one. Although this triangle is only piecewise smooth, its Fourier coefficients are absolutely summable. It is the translate of $(2/L)$ times the convolution of two indicators of $[-L/4,L/4]$. Integrating those indicators gives
+\[
+ \frac{a_0}{L}=\frac12,\qquad
+ \frac{a_m}{L}=\frac{2\sin^2(\pi m/2)}{\pi^2m^2}\quad (m\ne0).
+\]
+Periodisation as in Proposition \ref{pr:component} therefore applies. Truncating the normalised trace to $|m|\le M$ gives $1/2+(4/\pi^2)\sum_{1\le m\le M,\ m\ {\rm odd}}m^{-2}$. The missing tail is at most $4/(\pi^2 M)$ by integration.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$M$ & Normalised trace & Upper bound on tail, rounded up\\ \midrule
+10 & 0.9798023934 & 0.040529\\
+100 & 0.9979736439 & 0.004053\\
+1000 & 0.9997973577 & 0.000406\\
+10000 & 0.9999797358 & 0.000041\\\bottomrule
+\end{tabular}
+\end{center}
+
+\detail{A verification sequence for the main argument}\label{navA.2}
+The following checks isolate the points where a change of premise changes the conclusion. They can be performed in order without using the physical examples.
+\begin{enumerate}
+\item \textbf{Arithmetic input.} In Lemma \ref{lem:val}, check that the ideal $I_v$ is nonzero using nontriviality on $\QQ$. The trivial absolute value would not select a prime. The strong triangle inequality is essential to the ideal argument.
+\item \textbf{Normalisation.} In Lemma \ref{lem:index}, check that reduction is defined for every allowed denominator. At $p=3$, $k=2$, for example, $5/2$ reduces to $7$ since $2\cdot7\equiv5\pmod9$. Counting cosets alone fixes the magnitude. Multiplying all logarithms by the same constant fixes the time unit.
+\item \textbf{Period and multiplicity.} The stabiliser computation gives the candidate times. Transitivity on a fibre proves that it contributes one orbit. The classification proves exhaustiveness. These are three logically distinct claims.
+\item \textbf{Trace.} Proposition \ref{pr:component} uses a single component and a positive-time test. The passage to the full space is a limit of scalar traces after a length cutoff. Omitting that qualification would create an unjustified operator trace.
+\item \textbf{Inversion.} Theorem \ref{th:full} uses exact positive multiplicities, bounded counts below every finite threshold and convergence. To test its applicability, identify whether the supplied transform records primitive returns, their repetitions or arbitrary occupation sums.
+\item \textbf{Analytic continuation.} Only after the positive-time trace is identified is factorisation of the continued function used for Theorem \ref{th:explicit}. Its proof does not move any zero to a prescribed line.
+\item \textbf{Physical interpretation.} Theorem \ref{th:unitary} identifies two energy operators. Check the time dependence of a prepared superposition in \eqref{eq:period} before identifying either with the translation action. The order of the periods reverses in the comparison with the ground level.
+\end{enumerate}
+The exact results concern the objects defined in the proofs. Numerical checks, however extensive, cannot select those objects as the laws of the physical universe.
+
+\clearpage
+\phantomsection\label{bibanchor}\pdfbookmark[1]{References}{bib}
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{9pt}
+\setlength{\parskip}{0pt}
+\bibitem{dlmf} NIST. \sref{https://dlmf.nist.gov/25.2}{Digital Library of Mathematical Functions}, \S25.2, especially (iv), Euler product and Dirichlet series for the Riemann zeta function.
+\bibitem{ruelle} P. Giulietti, C. Liverani and M. Pollicott. \sref{https://annals.math.princeton.edu/2013/178-2/p06}{Anosov flows and dynamical zeta functions}. Annals of Mathematics 178 (2013), 687--773. See the opening definition of the Ruelle zeta function. No hyperbolicity assumption is used in Theorem \ref{thm:unique}.
+\bibitem{pnt} NIST. \sref{https://dlmf.nist.gov/27.12}{Digital Library of Mathematical Functions}, \S27.12, asymptotic formulae for prime counting.
+\bibitem{finite} P. J. Cameron. \sref{https://webspace.maths.qmul.ac.uk/p.j.cameron/C50/no4.pdf}{Lecture notes on finite fields}, section on irreducible polynomials, Queen Mary University of London. See the two counts by degree.
+\bibitem{deninger} C. Deninger. \sref{https://arxiv.org/abs/1807.06400}{Dynamical systems for arithmetic schemes}. arXiv:1807.06400. Construction using rational Witt vectors and arithmetic schemes.
+\bibitem{talk} C. Deninger. \sref{https://math.tecnico.ulisboa.pt/seminars/colloquium/index.php?id=4992&lang=pt}{Colloquium on periodic orbits and primes}. Instituto Superior T\'ecnico, Lisbon, 14 March 2019. The abstract specifies the indexing of compact families and the period normalisation.
+\bibitem{explicit} A. Str\"ombergsson. \sref{https://www2.math.uu.se/~ast10761/analtalt08/www_notes.pdf}{Analytic number theory lecture notes}, Uppsala University, \S13, p.~200 ff., especially formula (450). Source for the explicit formula with the midpoint convention.
+\bibitem{lmf} LMFDB. \sref{https://www.lmfdb.org/EllipticCurve/Q/32/a/}{Elliptic curve isogeny class 32.a}. See the row 32.a3 for the model $[0,0,0,-1,0]$.
+\bibitem{mod} A. V. Sutherland. \sref{https://math.mit.edu/classes/18.783/2025/LectureNotes24.pdf}{Elliptic Curves}, MIT 18.783, Lecture 24 (2025). Local factors and the modularity theorem.
+\bibitem{newform} LMFDB. \sref{https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/32/2/a/a/}{Newform orbit 32.2.a.a}. The Fourier expansion and eta quotient permit a direct independent calculation.
+\clearpage
+\section*{References continued}
+\bibitem{leanrh} A. V. Sutherland. \sref{https://math.mit.edu/~drew/grh/}{Verification files for the Lean proof of the Riemann Hypothesis}. MIT, 27 November 2026. See the summary, the five statements and the scope paragraph.
+\bibitem{leangl} A. V. Sutherland. \sref{https://math.mit.edu/~drew/gln/}{Verification files for Lean proofs of Langlands reciprocity for $\mathrm{GL}_n$ and related results}. MIT, record dated 29 December 2026, 15:31 UTC. The tally in Section 12 is a snapshot.
+\bibitem{witten} E. Witten. \sref{https://arxiv.org/abs/0905.2720}{Geometric Langlands From Six Dimensions}. arXiv:0905.2720.
+\bibitem{box} OpenStax. \sref{https://openstax.org/books/university-physics-volume-3/pages/7-4-the-quantum-particle-in-a-box}{University Physics, Volume 3}, \S7.4, The Quantum Particle in a Box. Standard Dirichlet energies and spatial eigenfunctions.
+\bibitem{hydrogen} R. G. Littlejohn. \sref{https://bohr.physics.berkeley.edu/classes/221/9697/hilbert.pdf}{The Mathematical Formalism of Quantum Mechanics}. Berkeley Physics 221A, Notes 1 (2020), p.~15, Fig.~1(c) and accompanying discussion.
+\bibitem{julia} B. L. Julia. \sref{https://doi.org/10.1016/0378-4371(94)90008-6}{Thermodynamic limit in number theory. Riemann--Beurling gases}. Physica A 203 (1994), 425--436.
+\bibitem{marcolli} M. Marcolli. \sref{https://www.its.caltech.edu/~matilde/GeomPhysPrimes.pdf}{Geometry and Physics of Numbers}. Caltech lecture slides, discussion of the primon gas and its energy spectrum.
+\bibitem{horn} K. Hornberger et al. \sref{https://arxiv.org/abs/quant-ph/0303093}{Collisional decoherence observed in matter wave interferometry}. Physical Review Letters 90 (2003), 160401.
+\bibitem{deco} Stanford Encyclopedia of Philosophy. \sref{https://plato.stanford.edu/entries/qm-decoherence/}{The Role of Decoherence in Quantum Mechanics}. Reduced states and the measurement problem.
+\bibitem{davis} T. M. Davis and C. H. Lineweaver. \sref{https://arxiv.org/abs/astro-ph/0310808}{Expanding Confusion}. arXiv:astro-ph/0310808. Distinguishes proper recession, the Hubble sphere and cosmological horizons.
+\bibitem{tong} D. Tong. \sref{https://www.damtp.cam.ac.uk/user/tong/cosmo/cosmohtml/S1.html}{Cosmology}, Chapter 1, The Expanding Universe. University of Cambridge.
+\bibitem{weinberg} D. Weinberg. \sref{https://www.astronomy.ohio-state.edu/weinberg.21/A5682/notes5.pdf}{Cosmic Expansion History}. Ohio State University, A5682, Notes 5.
+\bibitem{nist} NIST. \sref{https://physics.nist.gov/cuu/pdf/all.pdf}{2022 CODATA recommended values of the fundamental physical constants}, p.~1, definitions of Planck length and time.
+\bibitem{time} Stanford Encyclopedia of Philosophy. \sref{https://plato.stanford.edu/entries/time-thermo/}{Thermodynamic Asymmetry in Time}. Discussion of the Past Hypothesis.
+\bibitem{wolpert} D. H. Wolpert and J. Kipper. \sref{https://arxiv.org/abs/2309.10927}{Memory Systems, the Epistemic Arrow of Time, and the Second Law}. arXiv:2309.10927.
+\bibitem{everett} Stanford Encyclopedia of Philosophy. \sref{https://plato.stanford.edu/entries/qm-manyworlds/}{Many-Worlds Interpretation of Quantum Mechanics}.
+\clearpage
+\section*{References continued}
+\bibitem{moebius} NIST. \sref{https://dlmf.nist.gov/27.5}{Digital Library of Mathematical Functions}, \S27.5, inversion formulae for arithmetic functions.
+\bibitem{scaling} A. Connes and C. Consani. \sref{https://arxiv.org/abs/1603.03191}{Geometry of the scaling site}. arXiv:1603.03191. The scaling action in arithmetic geometry.
+\bibitem{knots} A. Connes and C. Consani. \sref{https://arxiv.org/abs/2401.08401}{Knots, Primes and the adele class space}. arXiv:2401.08401. The abstract and opening discussion describe the periodic orbits with prime logarithmic lengths.
+\bibitem{ost} A. V. Sutherland. \sref{https://math.mit.edu/classes/18.782/2013fa/LectureNotes5.pdf}{Introduction to Arithmetic Geometry}. MIT 18.782, Lecture 5 (2013), Theorem 5.6. Classification of absolute values on the rational field.
+\bibitem{poisson} MIT. \sref{https://math.mit.edu/classes/18.785/2021fa/LectureNotes17.pdf}{Number Theory I}. Lecture 17 (2021), Theorem 17.8, Poisson summation and Fourier normalisations.
+\bibitem{hadamard} P. Garrett. \sref{https://www-users.cse.umn.edu/~garrett/m/number_theory/riemann_hadamard_product.pdf}{Riemann--Hadamard product for $\zeta(s)$}. University of Minnesota, 24 October 2021. Entire function factorisation used in Section 10.
+\bibitem{zeros} NIST. \sref{https://dlmf.nist.gov/25.10}{Digital Library of Mathematical Functions}, \S25.10, zeros of the Riemann zeta function.
+\bibitem{einstein} D. Tong. \sref{https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S4.html}{General Relativity}, Chapter 4, The Einstein Equations. University of Cambridge.
+\bibitem{history} A. Boette, R. Rossignoli, N. Gigena and M. Cerezo. \sref{https://arxiv.org/abs/1512.07313}{System-time entanglement in a discrete time model}. arXiv:1512.07313. Finite quantum clocks and conditional evolution.
+
+\bigskip
+\noindent\textbf{Use of external results.} The classification of absolute values needed in Section 9 is proved there. The elementary model uses only the orbit components and does not require the full scaling site. Section 10 quotes classical analytic continuation, factorisation and the sharp explicit formula. It derives the smooth positive-time formula. The identification of the curve and its newform uses modularity. The cosmological and quantum sections assume the specified physical laws. No proof of those external theorems or empirical laws is claimed.
+
+\end{thebibliography}
+\endgroup
+\end{document}
